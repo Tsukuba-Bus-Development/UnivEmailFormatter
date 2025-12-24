@@ -1,0 +1,253 @@
+/* Button Component - 再利用可能なボタンコンポーネント */
+
+.btn {
+  border: none;
+  border-radius: 77px; /* pill形状 */
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  letter-spacing: 0.3px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  font-family: 'Noto Sans JP', inherit;
+  font-size: 19px;
+  font-weight: bold;
+  line-height: 1;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0px 4px 10.4px 0px rgba(0, 0, 0, 0.25); /* 常時シャドウ適用 */
+}
+
+/* サイズバリエーション */
+.btn--sm {
+  padding: 0.4rem 1rem;
+  font-size: 0.85rem;
+}
+
+.btn--md {
+  padding: 0.5rem 1.25rem;
+  font-size: 0.9rem;
+}
+
+.btn--lg {
+  /* Figmaデザインサイズ（208px × 58px）に合わせたパディング調整 */
+  padding: 19.5px 52px;
+  font-size: 19px;
+  font-weight: bold;
+  min-width: 208px;
+  height: 58px;
+}
+
+/* Primary Button (登録用) - Figmaデザイン対応 */
+.btn--primary {
+  background: #0963d9; /* 新プライマリカラー */
+  color: white;
+  border: 1px solid transparent;
+}
+
+.btn--primary:hover:not(.btn--disabled) {
+  background: #084bb8; /* ホバー時の暗い色 */
+  transform: translateY(-1px);
+  box-shadow: 0px 6px 14px 0px rgba(9, 99, 217, 0.4);
+}
+
+.btn--primary:focus:not(.btn--disabled) {
+  outline: 2px solid #0963d9;
+  outline-offset: 2px;
+}
+
+/* Outline Button (ログイン用) - pill形状に調整 */
+.btn--outline {
+  background: transparent;
+  color: #0963d9; /* プライマリカラーに合わせて更新 */
+  border: 1px solid #0963d9;
+}
+
+.btn--outline:hover:not(.btn--disabled) {
+  background: #0963d9;
+  color: white;
+  transform: translateY(-1px);
+  box-shadow: 0px 6px 14px 0px rgba(9, 99, 217, 0.4);
+}
+
+.btn--outline:focus:not(.btn--disabled) {
+  outline: 2px solid #0963d9;
+  outline-offset: 2px;
+}
+
+/* Secondary Button */
+.btn--secondary {
+  background: #ecf0f1;
+  color: #7f8c8d;
+  border: 1px solid #bdc3c7;
+}
+
+.btn--secondary:hover:not(.btn--disabled) {
+  background: #d5dbdb;
+  border-color: #95a5a6;
+  color: #2c3e50;
+  transform: translateY(-1px);
+}
+
+.btn--secondary:focus:not(.btn--disabled) {
+  outline: 2px solid #95a5a6;
+  outline-offset: 2px;
+}
+
+/* グラデーション強化 - 新プライマリカラー対応 */
+.btn--gradient.btn--primary {
+  background: linear-gradient(135deg, #0963d9 0%, #084bb8 50%, #063a97 100%);
+  background-size: 200% 200%;
+  animation: gradientShift 3s ease infinite;
+}
+
+@keyframes gradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* 無効状態 */
+.btn--disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* アクセシビリティ対応 */
+
+/* フォーカス表示の強化 */
+.btn:focus-visible {
+  outline: 2px solid #0963d9;
+  outline-offset: 2px;
+  z-index: 1;
+}
+
+/* キーボードナビゲーション対応 */
+.btn:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* 高コントラストモード対応 */
+@media (prefers-contrast: high) {
+  .btn {
+    border: 2px solid;
+  }
+
+  .btn--primary {
+    background: #000;
+    color: #fff;
+    border-color: #000;
+  }
+
+  .btn--outline {
+    background: #fff;
+    color: #000;
+    border-color: #000;
+  }
+
+  .btn--secondary {
+    background: #fff;
+    color: #000;
+    border-color: #000;
+  }
+}
+
+/* モーションリダクション対応 */
+@media (prefers-reduced-motion: reduce) {
+  .btn {
+    transition: none;
+  }
+
+  .btn:hover {
+    transform: none;
+  }
+
+  .btn--gradient.btn--primary {
+    animation: none;
+    background: #0963d9;
+  }
+}
+
+/* レスポンシブ対応 */
+
+/* タブレット (768px - 1439px) */
+@media (max-width: 1439px) and (min-width: 768px) {
+  .btn--sm {
+    padding: 0.375rem 0.9rem;
+    font-size: 0.8rem;
+  }
+
+  .btn--md {
+    padding: 0.45rem 1.1rem;
+    font-size: 0.85rem;
+  }
+
+  .btn--lg {
+    padding: 0.65rem 1.3rem;
+    font-size: 0.95rem;
+  }
+}
+
+/* モバイル (768px未満) */
+@media (max-width: 767px) {
+  .btn {
+    min-height: 44px; /* タッチターゲットサイズ確保 */
+  }
+
+  .btn--sm {
+    padding: 0.5rem 1rem;
+    font-size: 0.85rem;
+  }
+
+  .btn--md {
+    padding: 0.6rem 1.2rem;
+    font-size: 0.9rem;
+  }
+
+  .btn--lg {
+    padding: 0.75rem 1.4rem;
+    font-size: 1rem;
+  }
+}
+
+/* 小型モバイル (480px未満) */
+@media (max-width: 479px) {
+  .btn--sm {
+    padding: 0.4rem 0.8rem;
+    font-size: 0.8rem;
+  }
+
+  .btn--md {
+    padding: 0.5rem 1rem;
+    font-size: 0.85rem;
+  }
+
+  .btn--lg {
+    padding: 0.65rem 1.2rem;
+    font-size: 0.9rem;
+  }
+}
+
+/* ダークモード対応 */
+@media (prefers-color-scheme: dark) {
+  .btn--secondary {
+    background: #2c3e50;
+    color: #ecf0f1;
+    border-color: #34495e;
+  }
+
+  .btn--secondary:hover:not(.btn--disabled) {
+    background: #34495e;
+    border-color: #4a6741;
+    color: #fff;
+  }
+}
