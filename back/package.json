@@ -1,0 +1,51 @@
+{
+  "name": "back",
+  "version": "1.0.0",
+  "description": "Hono API backend for CloudFlare Workers",
+  "main": "src/index.ts",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "build": "tsc",
+    "lint": "eslint src/**/*.ts",
+    "lint:fix": "eslint src/**/*.ts --fix",
+    "format": "prettier --write src/**/*.{ts,js,json}",
+    "format:check": "prettier --check src/**/*.{ts,js,json}",
+    "type-check": "tsc --noEmit",
+    "check": "npm run type-check && npm run lint && npm run format:check",
+    "fix": "npm run lint:fix && npm run format"
+  },
+  "keywords": [
+    "hono",
+    "typescript",
+    "cloudflare-workers",
+    "api",
+    "backend"
+  ],
+  "author": "Tsukuba Bus Development",
+  "license": "ISC",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "type": "module",
+  "dependencies": {
+    "@cloudflare/workers-types": "^4.20250917.0",
+    "@supabase/supabase-js": "^2.57.4",
+    "diff": "^8.0.2",
+    "googleapis": "^166.0.0",
+    "hono": "^4.10.5",
+    "zod": "^4.1.9"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.35.0",
+    "@types/node": "^24.5.1",
+    "@typescript-eslint/eslint-plugin": "^8.44.0",
+    "@typescript-eslint/parser": "^8.44.0",
+    "dotenv": "^17.2.2",
+    "eslint": "^9.35.0",
+    "eslint-config-prettier": "^10.1.8",
+    "prettier": "^3.6.2",
+    "typescript": "^5.9.2",
+    "wrangler": "^4.37.1"
+  }
+}

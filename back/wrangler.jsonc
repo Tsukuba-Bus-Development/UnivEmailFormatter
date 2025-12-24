@@ -1,0 +1,40 @@
+{
+    "name": "email-formatter-back",
+    "main": "src/index.ts",
+    "compatibility_date": "2024-12-01",
+    "workers_dev": true,
+    "preview_urls": true,
+    "compatibility_flags": [
+        "nodejs_compat"
+    ],
+    // Variable bindings. These are arbitrary, plaintext strings (similar to environment variables)
+    // Note: Use secrets to store sensitive data.
+    // 実際のAPIキーは.dev.varsファイルで設定
+    // "vars": {
+    //   "CLAUDE_API_KEY": "example"
+    // },
+    // Bind a KV Namespace. Use KV as persistent storage for small key-value pairs.
+    // Docs: https://developers.cloudflare.com/workers/runtime-apis/kv/
+    // "kv_namespaces": [
+    //   {
+    //     "binding": "MY_KV_NAMESPACE",
+    //     "id": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    //   }
+    // ],
+    // Bind an R2 Bucket. Use R2 to store arbitrarily large blobs of data, such as files.
+    // Docs: https://developers.cloudflare.com/r2/api/workers-api/
+    // "r2_buckets": [
+    //   {
+    //     "binding": "MY_BUCKET",
+    //     "bucket_name": "my-bucket"
+    //   }
+    // ]
+    "observability": {
+        "logs": {
+            "enabled": true,
+            "head_sampling_rate": 1,
+            "invocation_logs": true,
+            "persist": true
+        }
+    }
+}
