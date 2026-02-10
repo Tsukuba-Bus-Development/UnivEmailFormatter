@@ -1,6 +1,5 @@
 import { createClient } from '@supabase/supabase-js';
 
-
 interface Env {
   SUPABASE_URL: string;
   SUPABASE_ANON_KEY: string;
@@ -20,5 +19,5 @@ export const getSupabaseServiceRoleUser = (c: { env: Env }) => {
   }
 
   const supabase = createClient(supabaseUrl, supabaseAnonKey);
-  return supabase
+  return supabase;
 };

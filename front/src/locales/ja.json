@@ -1,0 +1,571 @@
+{
+  "common": {
+    "loading": "読み込み中...",
+    "back": "戻る",
+    "submit": "送信",
+    "cancel": "キャンセル",
+    "save": "保存",
+    "delete": "削除",
+    "edit": "編集",
+    "reset": "リセット",
+    "copy": "コピー",
+    "close": "閉じる"
+  },
+  "auth": {
+    "login": "ログイン",
+    "logout": "ログアウト",
+    "signup": "新規登録",
+    "email": "メールアドレス",
+    "password": "パスワード",
+    "forgotPassword": "パスワードをお忘れですか？",
+    "loginSuccess": "ログインに成功しました",
+    "loginError": "ログイン中にエラーが発生しました。",
+    "loginButton": "ログイン",
+    "loggingIn": "ログイン中...",
+    "backToHome": "トップページに戻る",
+    "loginSubtitle": "アカウントにログインしてご利用ください",
+    "emailPlaceholder": "example@example.com",
+    "passwordPlaceholder": "パスワードを入力",
+    "passwordPlaceholderSignup": "6文字以上のパスワード",
+    "passwordMinLengthHint": "6文字以上で入力してください",
+    "confirmPassword": "パスワード確認",
+    "confirmPasswordPlaceholder": "パスワードを再入力",
+    "passwordMismatch": "パスワードが一致しません",
+    "passwordMinLength": "パスワードは6文字以上で入力してください",
+    "signupError": "登録処理中にエラーが発生しました。",
+    "signingUp": "登録中...",
+    "createAccount": "アカウントを作成",
+    "signupSubtitle": "新しいアカウントを作成してご利用ください",
+    "signupComplete": "登録完了",
+    "confirmationEmailSent": "確認メールを送信しました。",
+    "checkMailbox": "メールボックスをご確認いただき、",
+    "clickLinkToActivate": "メール内のリンクをクリックしてアカウントを有効化してください。",
+    "loginAfterConfirmation": "確認後はログイン画面からログインできます。",
+    "emailNotReceived": "届きませんか？",
+    "checkSpamFolder": "迷惑メールフォルダをご確認ください。",
+    "backToLogin": "ログイン画面に戻る",
+    "alreadyHaveAccount": "すでにアカウントをお持ちの方",
+    "noAccount": "アカウントをお持ちでない方",
+    "signupButton": "新規登録",
+    "confirmingEmail": "メール確認中...",
+    "pleaseWait": "しばらくお待ちください。",
+    "loginComplete": "ログインが完了しました。",
+    "emailConfirmed": "メールアドレスが正常に確認されました。",
+    "userInfoError": "ユーザー情報が取得できませんでした。",
+    "invalidConfirmationLink": "メール確認リンクが無効または期限切れです。もう一度お試しください。",
+    "confirmationError": "メール確認中にエラーが発生しました。",
+    "loginCompleteTitle": "ログイン完了",
+    "emailConfirmationComplete": "メール確認完了",
+    "emailConfirmationError": "メール確認エラー",
+    "goToDashboard": "ダッシュボードに移動",
+    "passwordUpdateError": "パスワード更新中にエラーが発生しました。",
+    "passwordResetComplete": "パスワードリセット完了",
+    "passwordUpdatedSuccessfully": "パスワードが正常に更新されました。",
+    "loginWithNewPassword": "新しいパスワードでログインしてください。",
+    "setNewPassword": "新しいパスワードを設定",
+    "enterNewPassword": "新しいパスワードを入力してください。",
+    "newPassword": "新しいパスワード",
+    "newPasswordPlaceholder": "新しいパスワードを入力",
+    "updating": "更新中...",
+    "updatePassword": "パスワードを更新",
+    "passwordResetError": "パスワードリセット中にエラーが発生しました。",
+    "emailSent": "メールを送信しました",
+    "passwordResetEmailSent": "パスワードリセット用のメールを送信しました。",
+    "clickLinkToResetPassword": "メール内のリンクをクリックしてパスワードをリセットしてください。",
+    "resetPassword": "パスワードリセット",
+    "enterRegisteredEmail": "登録済みのメールアドレスを入力してください。",
+    "passwordResetLinkWillBeSent": "パスワードリセット用のリンクを送信します。",
+    "sending": "送信中...",
+    "sendResetEmail": "リセット用メールを送信",
+    "rememberPassword": "パスワードを思い出した方",
+    "authenticating": "認証中..."
+  },
+  "dashboard": {
+    "title": "ダッシュボード",
+    "inputSection": {
+      "title": "文章入力",
+      "recipient": "送信相手",
+      "recipientOptions": {
+        "colleague": "同期・同僚",
+        "superior": "上司",
+        "subordinate": "部下",
+        "customer": "取引先・顧客",
+        "senior": "先輩",
+        "professor": "教授"
+      },
+      "emailHistory": {
+        "enabled": "過去のメール文面から文体の揺れを修正（有効）",
+        "description": "あなたの普段の文面スタイルに合わせて校正を行います（将来的にはGmail APIと連携）",
+        "analysisPreview": "分析結果プレビュー",
+        "referenceCount": "参考メール件数",
+        "mostCommonGreeting": "最も頻出する挨拶",
+        "mostCommonClosing": "最も頻出する結び",
+        "politenessLevel": "丁寧語使用頻度",
+        "emailList": "参考メール一覧（クリックで展開）",
+        "recipientLabel": "送信先",
+        "moreEmails": "他 {{count}} 件..."
+      },
+      "emailBody": "メール本文",
+      "emailBodyPlaceholder": "校正したいメール文章を入力してください...",
+      "correctButton": "文章を校正する",
+      "analyzing": "分析中...",
+      "resetButton": "リセット"
+    },
+    "emailEditor": {
+      "addReplyTo": "返信するメールを選択",
+      "selectRecipient": "相手を指定",
+      "generateFromPrompt": "用件から本文を生成",
+      "createReply": "返信メールを選択して返信を作成",
+      "commonTemplate": "よく使用されているテンプレを選択",
+      "autoGenerateTemplate": "自動生成テンプレ",
+      "correct": "校正する",
+      "changeSelectedEmail": "選択したメールを変更",
+      "removeSelectedEmail": "選択したメールを削除",
+      "changeSelectedRecipient": "選択した宛先を変更",
+      "removeSelectedRecipient": "選択した宛先を削除",
+      "loadingEmails": "メール取得中..."
+    },
+    "emailSelectModal": {
+      "title": "返信するメールを選択",
+      "noEmails": "メールがありません",
+      "noSubject": "（件名なし）",
+      "threadCount": "スレッド内 {{count}} 件",
+      "connectGoogle": "Googleでログイン",
+      "connecting": "接続中...",
+      "searchPlaceholder": "送信者名や件名で検索..."
+    },
+    "recipientSelectModal": {
+      "title": "相手を指定",
+      "noRecipients": "宛先がありません",
+      "emailCount": "{{count}} 件のメール",
+      "connectGoogle": "Googleでログイン",
+      "connecting": "接続中...",
+      "basicProfiles": "基本プロフィール",
+      "customProfiles": "独自のプロフィール",
+      "historyProfiles": "受信履歴から",
+      "fromHistory": "履歴",
+      "createProfile": "新規作成",
+      "noCustomProfiles": "独自のプロフィールがありません",
+      "confirmDelete": "このプロフィールを削除しますか？",
+      "moveUp": "上に移動",
+      "moveDown": "下に移動",
+      "searchPlaceholder": "名前やメールアドレスで検索..."
+    },
+    "replyCreateModal": {
+      "title": "返信を作成",
+      "originalEmail": "元のメール",
+      "sender": "送信者",
+      "subject": "件名",
+      "summary": "要約",
+      "instructions": "返信指示",
+      "points": "盛り込むべきポイント",
+      "questionsToAnswer": "回答すべき質問",
+      "actionsToMention": "言及すべきアクション",
+      "tone": "推奨トーン",
+      "noInstructions": "返信指示は見つかりません",
+      "answers": "回答入力",
+      "answerPlaceholder": "この質問への回答を入力してください",
+      "additionalNotes": "追記事項",
+      "additionalNotesPlaceholder": "その他伝えたい内容があれば入力してください...",
+      "replyBody": "返信本文",
+      "generateReply": "返信を生成",
+      "useReply": "使用する",
+      "cancel": "キャンセル",
+      "generating": "生成中...",
+      "generateFailed": "返信生成に失敗しました。時間をおいて再度お試しください。"
+    },
+    "profileEditModal": {
+      "createTitle": "プロフィールを作成",
+      "editTitle": "プロフィールを編集",
+      "displayNameLabel": "表示名",
+      "displayNamePlaceholder": "例: 山田太郎",
+      "emailLabel": "メールアドレス",
+      "emailPlaceholder": "例: yamada@example.com",
+      "relationshipLabel": "関係性",
+      "relationshipPlaceholder": "例: 上司、同僚、取引先など（入力すると候補が表示されます）",
+      "descriptionLabel": "説明",
+      "descriptionPlaceholder": "メモや備考を入力（任意）",
+      "displayNameRequired": "表示名を入力してください"
+    },
+    "correctionModal": {
+      "applied": "適用済み",
+      "useSuggestion": "この案を採用",
+      "undo": "元に戻す"
+    },
+    "results": {
+      "title": "校正結果",
+      "foundCorrections": "{{count}}件の修正候補が見つかりました。ハイライト箇所をクリックして修正案を確認してください。",
+      "acceptAll": "全て採用",
+      "rejectAll": "全て拒否",
+      "showDiff": "全差分を表示",
+      "hideDiff": "差分を隠す",
+      "correctionTypes": {
+        "grammar": "文法",
+        "spelling": "誤字脱字",
+        "inappropriate_keigo": "不適切な敬語",
+        "punctuation": "句読点",
+        "word_choice": "語彙選択",
+        "sentence_structure": "文構造"
+      },
+      "originalText": "元の文章",
+      "selectSuggestion": "修正案を選択してください:",
+      "suggestionTitle": "修正案",
+      "recommended": "推奨",
+      "alternatives": "代替案",
+      "confidence": "信頼度",
+      "accept": "この案を採用",
+      "reject": "拒否",
+      "switchToReject": "拒否に切り替え",
+      "switchToUndecided": "未決定に戻す",
+      "clearPreview": "プレビューをクリア",
+      "diffView": {
+        "title": "全体差分",
+        "original": "元の文章",
+        "corrected": "校正後の文章（現在の採用状態）"
+      },
+      "finalResult": {
+        "title": "校正後の文章",
+        "placeholder": "校正案を選択すると、ここに校正後の文章が表示されます。\n赤文字にカーソルを合わせると校正案が表示されます。ご自身に適した校正案を選択してください。",
+        "copyButton": "クリップボードにコピー"
+      }
+    },
+    "errors": {
+      "emptyText": "校正したいメール文章を入力してください。",
+      "correctionError": "校正処理でエラーが発生しました。",
+      "networkError": "ネットワークエラーが発生しました。インターネット接続を確認してください。",
+      "serverError": "サーバーエラーが発生しました。しばらく時間をおいてから再度お試しください。",
+      "serviceBusy": "AI校正サービスが混雑しています。しばらく時間をおいてから再度お試しください。",
+      "serviceUnavailable": "AI校正サービスが一時的に利用できません。しばらく時間をおいてから再度お試しください。",
+      "invalidResponse": "APIレスポンスの形式が不正です",
+      "reloadFailed": "メール一覧の再取得に失敗しました",
+      "reloadFailedAlert": "メール一覧の再取得に失敗しました。",
+      "correctionRequestFailed": "校正リクエストの送信に失敗しました",
+      "profileCreateFailed": "プロフィールの作成に失敗しました",
+      "profileUpdateFailed": "プロフィールの更新に失敗しました",
+      "profileDeleteFailed": "プロフィールの削除に失敗しました"
+    },
+    "sender": {
+      "label": "送信者",
+      "notSpecified": "指定しない",
+      "allEmails": "すべてのメール",
+      "helperText": {
+        "notSpecified": "送信者を選択すると、過去メールを参考にした校正が可能です",
+        "all": "すべての過去メール: {{count}}件を参考にします",
+        "specific": "この送信者からの過去メール: {{count}}件を参考にします"
+      },
+      "options": {
+        "notSpecified": "指定しない",
+        "notSpecifiedDesc": "過去メールを参考にしない校正",
+        "all": "すべてのメール",
+        "allDesc": "{{count}}件の過去メール"
+      }
+    }
+  },
+  "language": {
+    "switch": "言語を切り替え",
+    "japanese": "日本語",
+    "english": "English"
+  },
+  "landing": {
+    "hero": {
+      "title": "敬語に悩む時間を、ゼロにする。",
+      "subtitle": "送信相手に合わせた敬語レベルで、ビジネスメールをより丁寧に。無料で始められます。",
+      "emailPlaceholder": "example@email.com",
+      "ctaButton": "無料で始める",
+      "demoButton": "デモを見る",
+      "demoOriginal": "明日の会議、参加できますか？",
+      "demoCorrected": "明日の会議にご参加いただけますでしょうか。"
+    },
+    "demo": {
+      "title": "今すぐ試してみる",
+      "noCorrections": "修正箇所は見つかりませんでした。素晴らしい文章です！"
+    },
+    "features": {
+      "aiCorrection": {
+        "title": "AIによるメール文章校正",
+        "description": "最新のAI技術が文法・敬語・表現を自動でチェックし、より適切な文章に校正します。"
+      },
+      "recipientBased": {
+        "title": "送信相手に合わせた\n敬語調整",
+        "description": "上司、同僚、教授など、相手との関係性に合わせて敬語レベル（カジュアル〜フォーマル）を調整できます。"
+      },
+      "individualCheck": {
+        "title": "個別の修正反映\n（採用/拒否）機能",
+        "description": "提案された修正内容を一つずつ確認し、クリック操作で採用・拒否を選択できます。"
+      },
+      "multiSuggestions": {
+        "title": "複数修正案の提示",
+        "description": "一つの修正箇所に対して、複数の言い回し候補（A案、B案、C案...）から最適なものを選択可能です。"
+      },
+      "pastEmailLearning": {
+        "title": "過去メール学習\n（文体統一）",
+        "description": "Gmailと連携して過去の送信メール履歴を参照・分析し、ユーザー特有の言い回しや文体の癖を反映させます"
+      }
+    },
+    "howItWorks": {
+      "title": "使い方はかんたん3ステップ",
+      "step1": {
+        "title": "文章を入力",
+        "description": "校正したいメール文章を入力します"
+      },
+      "step2": {
+        "title": "送信相手を選択",
+        "description": "上司・同僚・取引先などを選択"
+      },
+      "step3": {
+        "title": "校正結果を確認",
+        "description": "AIが提案する修正案を確認・採用"
+      }
+    },
+    "testimonials": {
+      "title": "みんなの声",
+      "items": [
+        {
+          "content": "敬語の使い方に自信がなかったのですが、このツールのおかげでビジネスメールが格段に良くなりました。特に上司へのメールで重宝しています。",
+          "author": "田中さん",
+          "role": "営業職・3年目"
+        },
+        {
+          "content": "外国人として日本語のメールを書くのは難しいですが、このツールが適切な敬語を教えてくれるので、安心してメールを送れるようになりました。",
+          "author": "リーさん",
+          "role": "エンジニア"
+        }
+      ]
+    },
+    "faq": {
+      "title": "よくある質問",
+      "items": [
+        {
+          "question": "無料で使えますか？",
+          "answer": "はい、基本機能は無料でお使いいただけます。アカウント登録なしでもお試しいただけます。"
+        },
+        {
+          "question": "入力した文章はどのように扱われますか？",
+          "answer": "入力された文章は校正するため、プライバシーポリシーに従って適切に取り扱われます。詳細はプライバシーポリシーをご覧ください。"
+        },
+        {
+          "question": "どのような文章に対応していますか？",
+          "answer": "主にビジネスメールに特化していますが、日本語の文章であれば幅広く校正可能です。特に敬語の使い方に強みがあります。"
+        },
+        {
+          "question": "校正の精度はどのくらいですか？",
+          "answer": "最新のAI技術を使用しており、高い精度で校正を行います。ただし、最終的な判断はユーザー自身で行っていただくことをお勧めします。"
+        }
+      ]
+    },
+    "finalCta": {
+      "title": "無料で文章校正を試してみましょう",
+      "subtitle": "アカウント登録で、より便利な機能をお使いいただけます",
+      "button": "無料で始める"
+    }
+  },
+  "top": {
+    "title": "Email Formatter ~AI文章構成ツール~",
+    "subtitle": "あなたの文章を、適切な敬語でより丁寧に。",
+    "marketingTitle": "ログイン不要で試せる高機能メール校正ウェブアプリ",
+    "inputSection": {
+      "title": "文章入力",
+      "recipient": "送信相手",
+      "recipientHelper": "関係性に応じた適切な敬語レベルを選択",
+      "emailBody": "メール本文",
+      "emailBodyPlaceholder": "校正したいメール文章を入力してください...",
+      "correctButton": "文章を校正する",
+      "analyzing": "分析中...",
+      "resetButton": "リセット"
+    },
+    "results": {
+      "title": "校正結果",
+      "foundCorrections": "{{count}}件の修正候補が見つかりました。ハイライト箇所をクリックして修正案を確認してください。",
+      "acceptAll": "全て採用",
+      "rejectAll": "全て拒否",
+      "showDiff": "全差分を表示",
+      "hideDiff": "差分を隠す",
+      "diffView": {
+        "title": "全体差分",
+        "original": "元の文章",
+        "corrected": "校正後の文章（現在の採用状態）"
+      },
+      "finalResult": {
+        "title": "校正後の文章",
+        "placeholder": "校正案を選択すると、ここに校正後の文章が表示されます。\n赤文字にカーソルを合わせると校正案が表示されます。ご自身に適した校正案を選択してください。",
+        "copyButton": "クリップボードにコピー"
+      }
+    }
+  },
+  "layout": {
+    "footer": {
+      "term": "利用規約",
+      "policy": "プライバシーポリシー",
+      "copyright": "© 2025 つくばバス開発 (仮)"
+    },
+    "sidebar": {
+      "title": "Email Formatter",
+      "tagline": "~AI文章構成ツール~",
+      "subtitle": "あなたの文章を、適切な敬語でより丁寧に。",
+      "account": "アカウント",
+      "support": "サポート",
+      "supportAriaLabel": "サポートへ問い合わせる",
+      "mailFetch": "メール取得",
+      "mailFetchHelper": "Gmail連携画面を開いて過去メールを取得します",
+      "recipient": "送信先",
+      "reload": "更新",
+      "reloading": "更新中...",
+      "reloadAriaLabel": "メールを再取得",
+      "menuOpen": "メニューを開く",
+      "sidebarToggle": "サイドバーを開閉",
+      "mainContent": "メインコンテンツ",
+      "settings": "設定",
+      "comingSoon": "近日公開"
+    }
+  },
+  "support": {
+    "title": "サポートチャット",
+    "subtitle": "お問い合わせやご意見をお聞かせください",
+    "welcomeSupport": "お問い合わせありがとうございます。こちらはサポート担当の自動アシスタントでございます。\nお困りのことやご質問をご入力いただくか、下のボタンから該当するものをお選びください。",
+    "welcomeFeedback": "気になった点やご要望、ご感想など、どんなことでも教えてください！",
+    "placeholderSupport": "お困りごとを入力してください",
+    "placeholderFeedback": "お困りごとやご意見を入力してください",
+    "sending": "送信中...",
+    "send": "送信",
+    "close": "チャットを閉じる",
+    "open": "チャットを開く",
+    "switchToSupport": "返信が必要な場合はサポートに切り替える",
+    "openSupportChat": "サポートチャットを開く",
+    "toggleLabel": "フィードバック・問い合わせ",
+    "ariaLabel": "問い合わせ内容",
+    "ariaLabelPanel": "サポートチャット",
+    "errorNotAvailable": "チャットサポートが利用できません。環境変数を確認してください。",
+    "errorOpenFailed": "チャットサポートを開けませんでした。",
+    "errorSendFailed": "送信に失敗しました",
+    "subject": "サポートチャット",
+    "ticketId": "チケットID: {{id}}",
+    "clearHistory": "履歴をクリアして新しくチャット",
+    "clearHistoryConfirm": "履歴をクリア",
+    "clearHistoryConfirmMessage": "履歴をクリアしてもよろしいですか？",
+    "clearHistoryYes": "はい",
+    "clearHistoryCancel": "キャンセル"
+  },
+  "term": {
+    "title": "『Email Formatter』利用規約",
+    "intro": "この利用規約（以下、「本規約」といいます）は、つくばバス開発 (仮)（以下、「当団体」といいます）が提供するサービス『Email Formatter』（以下、「本サービス」といいます）の利用に関する条件を定めるものです。本サービスをご利用になる前に、本規約をよくお読みください。",
+    "article1": {
+      "title": "第1条 本サービスの概要",
+      "content": "本サービスは、ユーザーが入力したテキストを、特定の形式に整形（フォーマット）するツールです。本サービスは、あくまでテキストの整形を補助する目的で提供されるものであり、その内容の正確性、完全性、および有用性を保証するものではありません。"
+    },
+    "article2": {
+      "title": "第2条 ユーザーの責任",
+      "intro": "本サービスの利用にあたり、ユーザーは以下の事項を遵守するものとします。",
+      "item1": "本サービスを通じて作成した文章の内容、表現、およびその使用方法について、一切の責任を負うものとします。",
+      "item2": "本サービスを利用して作成したメールを送信した結果、送信相手との間で生じたいかなる紛争、損害、損失についても、当団体は一切の責任を負いません。",
+      "item3": "本サービスを、違法行為、または公序良俗に反する行為に利用しないこと。"
+    },
+    "article3": {
+      "title": "第3条 免責事項",
+      "content": "当団体は、本サービスの利用、または利用できなかったことによりユーザーに生じたいかなる損害についても、一切の責任を負いません。 また、本サービスは予告なく内容を変更、停止、または終了することがあります。"
+    },
+    "article4": {
+      "title": "第4条 知的財産権",
+      "content": "ユーザーが本サービスの機能を用いて作成した文章の著作権は、当該ユーザーに帰属します。 ただし、本サービス自体のプログラム、デザイン、ロゴ等に関する著作権、商標権、その他一切の知的財産権は、すべて当団体または正当な権利者に帰属します。ユーザーは、これらの知的財産を当団体の承諾なく複製、改変、または再配布することはできません。"
+    },
+    "article5": {
+      "title": "第5条 規約の変更",
+      "content": "当団体は、ユーザーへの事前の通知なく、本規約をいつでも変更できるものとします。本規約の変更後、ユーザーが本サービスを利用した場合、変更後の規約に同意したものとみなします。"
+    },
+    "article6": {
+      "title": "第6条 準拠法および合意管轄",
+      "content": "本規約は、日本法に準拠するものとします。本サービスに関連してユーザーと当団体との間で生じた紛争については、東京地方裁判所を第一審の専属的合意管轄裁判所とします。"
+    }
+  },
+  "policy": {
+    "title": "プライバシーポリシー",
+    "intro1": "つくばバス開発 (仮)（以下、「当団体」といいます）はユーザーから情報を取得・保持・利用することがあります。このポリシーは、このような場合にあなたの個人情報がどのように取り扱われるのかを説明します。",
+    "intro2": "このポリシー（以下、「本ポリシー」や「当ポリシー」ともいいます。）は、当団体の全てのプラットフォーム上の全てのサービス（以下、総じて「本サービス」といいます。）とそのコンテンツを利用する場合に適用されます。また、本ポリシーの定めと個別のポリシーや規約、契約の定めが相互に矛盾又は抵触する場合には、個別のポリシーや規約、契約の定めが優先するものとします。",
+    "definitions": {
+      "title": "用語の定義",
+      "intro": "本ポリシーで使用する用語は各々以下に定める意味です。",
+      "term": "用語",
+      "definition": "定義",
+      "personalInfo": "個人情報",
+      "personalInfoDef": "生存する個人に関する情報であって、特定の個人を識別できる情報及び当該情報単体から特定の個人を識別できる情報。",
+      "user": "ユーザー",
+      "userDef": "本サービスを利用する者",
+      "content": "コンテンツ",
+      "contentDef": "本サービスで表示・提供されるテキスト、写真、音声、動画、その他作品などの全ての情報",
+      "account": "アカウント",
+      "accountDef": "本サービスのいくつかを利用するときに必要な権限とその認証情報",
+      "terms": "規約等",
+      "termsDef": "本サービスに適用される利用規約、ポリシーなど"
+    },
+    "collection": {
+      "title": "情報の収集",
+      "intro": "本サービスでは以下の情報を収集します。",
+      "purpose": "個人情報の利用目的",
+      "purposeContent": "本サービスでは収集した個人情報をそれぞれ次の目的とそれに付帯する活動の範囲内で利用します。",
+      "consent": "本ポリシーに記載していない内容や目的でユーザーの個人情報を収集・利用する場合には、事前にユーザーの同意をいただきます。",
+      "disclosure": "個人情報の開示・訂正・削除 当団体は、個人情報保護法の定めに基いて個人情報の訂正・開示・削除を請求されたときには、ユーザーご本人からのご請求であることを確認し、ユーザーに対し、請求を受けてから合理的な期間内に開示を行います。また、当該個人情報が存在しないときにはその旨を通知いたします。ただし、個人情報保護法その他の法令によって開示の義務を負わない場合は、この限りではありません。",
+      "sharing": "第三者との情報共有 原則として 当団体が個人情報を第三者と共有することはありません。ただし、次のいずれかの例外に該当する場合はこの限りではありません。なお、共有する第三者には日本国外にある者も含みます。"
+    },
+    "contact": {
+      "title": "お問い合わせ",
+      "content": "苦情のお申出その他利用者情報の取扱いに関するお問い合わせは、下記までお願いいたします。",
+      "web": "[ウェブ] https://tsukuba.f5.si/",
+      "email": "[電子メール] tsukubus+privacy@u.tsukuba.ac.jp"
+    },
+    "law": {
+      "title": "準拠法",
+      "content": "このポリシーは日本法に準拠し、また日本法に従って解釈されます。",
+      "severability": "分離可能性",
+      "severabilityContent": "このポリシーの、一部の定めが無効、違法または強制執行不可能であると判断された場合であっても、その他の定めは何ら影響を受けないものとします。"
+    },
+    "changes": {
+      "title": "ポリシーの変更",
+      "content": "当団体はこのポリシーを変更することができるものとします。なお、本ポリシーを変更しようとする場合には、変更が効力を発する日の7日以上前にウェブサイトへの掲載またはユーザー宛の電子メールでの通知等の方法でユーザーに周知させるものとします。ユーザーは、変更後の新しいポリシーが効力を発した後に本サービスへのアクセスまたは本サービスの利用を継続することによって、変更後のポリシーに同意したものとみなされます。",
+      "effectiveDate": "発効日 このポリシーは、2025年9月19日から発効します。"
+    }
+  },
+  "top": {
+    "marketingTitle": "Email Formatter",
+    "inputSection": {
+      "sampleText": "お世話になっております。\n\nプロジェクトの進捗についてご報告させていただきます。\n今のところ順調に進んでおり、予定通り来週には第一段階が完了する見込みです。\n\nもし追加の要望などありましたら、お早めにご連絡いただければ幸いです。\n\nよろしくお願いいたします。",
+      "recipient": "送信相手",
+      "emailBodyPlaceholder": "校正したいメール文章を入力してください...",
+      "resetButton": "リセット",
+      "analyzing": "分析中...",
+      "correctButton": "文章を校正する",
+      "loginPrompt": "ログインして特定の相手を選択する"
+    },
+    "results": {
+      "title": "校正結果",
+      "foundCorrections": "{{count}}件の修正候補が見つかりました",
+      "finalResult": {
+        "title": "最終結果",
+        "copyButton": "コピー"
+      }
+    },
+    "advancedCta": {
+      "title": "もっとあなたらしく校正するには",
+      "description": "アカウント登録すると、過去のメール履歴からあなたの文体を学習して、より自然な校正が可能になります。"
+    },
+    "demo": {
+      "windowTitle": "無料でお試し - New Message",
+      "toLabel": "To:",
+      "generateFromPrompt": "プロンプトから生成",
+      "comingSoon": "近日公開予定！",
+      "copy": "コピー",
+      "copied": "コピー済み",
+      "useSuggestion": "この案を使用",
+      "applied": "反映済み",
+      "undo": "元に戻す",
+      "manualPlaceholder": "修正内容を入力して候補を追加（近日公開予定）",
+      "manualTitle": "直接テキストエリアを編集してください",
+      "close": "閉じる",
+      "correct": "校正する",
+      "recorrect": "再校正する",
+      "aiDisclaimer": "生成AIは不正確な回答を生成することがあるため、重要な情報は自身で再確認するようにしてください。",
+      "emailRequired": "メールアドレスを入力してください。",
+      "magicLinkSent": "サインアップ用のリンクをメールで送信しました。",
+      "magicLinkFailed": "リンクの送信に失敗しました。時間をおいて再度お試しください。",
+      "sendingLink": "送信中..."
+    }
+  }
+}

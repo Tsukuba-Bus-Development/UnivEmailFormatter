@@ -8,6 +8,12 @@ import { z } from 'zod';
 // Default API Base URL
 const DEFAULT_OPENAI_API_BASE = 'https://api.openai.com/v1';
 
+type OpenAIEnv = {
+  OPENAI_API_KEY?: string;
+  OPENAI_API_BASE?: string;
+  OPENAI_MODEL?: string;
+};
+
 // Type declarations for Cloudflare Workers globals
 declare const fetch: typeof globalThis.fetch;
 
@@ -32,6 +38,9 @@ export interface ChatCompletionRequest {
   top_p?: number;
   stop?: string[];
   stream?: boolean;
+  response_format?: {
+    type: 'json_object';
+  };
 }
 
 // OpenAI Chat Completion Response Types
@@ -121,11 +130,15 @@ export class OpenAIClient {
   /**
    * Handle API errors and convert to appropriate error types
    */
-  private async handleApiError(response: any): Promise<never> {
-    let errorData: any;
+  private async handleApiError(response: Response): Promise<never> {
+    let errorData: {
+      error?: { message?: string; code?: string; type?: string };
+    } = {};
 
     try {
-      errorData = await response.json();
+      errorData = (await response.json()) as {
+        error?: { message?: string; code?: string; type?: string };
+      };
     } catch {
       errorData = { error: { message: 'Unknown API error occurred' } };
     }
@@ -227,7 +240,7 @@ export class OpenAIClient {
  * Create OpenAI client instance
  * @param env Environment variables (from Cloudflare Workers env)
  */
-export function createOpenAIClient(env: Record<string, any>): OpenAIClient {
+export function createOpenAIClient(env: OpenAIEnv): OpenAIClient {
   const validatedEnv = envSchema.parse(env);
   return new OpenAIClient(
     validatedEnv.OPENAI_API_KEY,
@@ -239,7 +252,7 @@ export function createOpenAIClient(env: Record<string, any>): OpenAIClient {
  * Helper function to create a simple chat completion
  */
 export async function simpleChatCompletion(
-  env: Record<string, any>,
+  env: OpenAIEnv,
   messages: ChatMessage[],
   model?: string,
   options?: Partial<ChatCompletionRequest>
@@ -272,13 +285,13 @@ export async function simpleChatCompletion(
  * Helper function to create a structured JSON completion
  * This function attempts to parse JSON from the LLM's response
  */
-export async function structuredChatCompletion<T = any>(
-  env: Record<string, any>,
+export async function structuredChatCompletion<T = unknown>(
+  env: OpenAIEnv,
   messages: ChatMessage[],
   schema?: {
     name: string;
     description?: string;
-    schema: Record<string, any>;
+    schema: Record<string, unknown>;
     strict?: boolean;
   },
   model?: string,
@@ -296,8 +309,8 @@ export async function structuredChatCompletion<T = any>(
 
   if (lastMessage && lastMessage.role === 'user') {
     const jsonInstruction = schema
-      ? `\n\n回答は以下のJSONスキーマに従って、有効なJSONフォーマットで返してください：\n${JSON.stringify(schema.schema, null, 2)}`
-      : '\n\n回答は有効なJSONフォーマットで返してください。';
+      ? `\n\n回答は以下のJSONスキーマに従って、有効なJSONフォーマットのみで返してください。余計な説明やMarkdownは不要です。\n${JSON.stringify(schema.schema, null, 2)}`
+      : '\n\n回答は有効なJSONフォーマットのみで返してください。余計な説明やMarkdownは不要です。';
 
     lastMessage.content += jsonInstruction;
   }
@@ -307,34 +320,44 @@ export async function structuredChatCompletion<T = any>(
     messages: enhancedMessages,
     max_tokens: 4000,
     temperature: 0.3,
+    ...(schema ? { response_format: { type: 'json_object' } } : {}),
     ...options,
   };
 
-  const response = await client.createChatCompletion(request);
-  const content = response.choices[0]?.message?.content;
+  let lastError: unknown;
 
-  if (!content) {
-    throw new OpenAIError('No content in response');
-  }
+  for (let attempt = 1; attempt <= 3; attempt += 1) {
+    const response = await client.createChatCompletion(request);
+    const content = response.choices[0]?.message?.content;
 
-  try {
-    // Try to extract JSON from the response
-    const jsonMatch =
-      content.match(/```(?:json)?\s*(\{[\s\S]*\})\s*```/) ||
-      content.match(/(\{[\s\S]*\})/);
-
-    const jsonString = jsonMatch ? jsonMatch[1] : content.trim();
-
-    if (!jsonString) {
-      throw new OpenAIError('No valid JSON found in response');
+    if (!content) {
+      throw new OpenAIError('No content in response');
     }
 
-    return JSON.parse(jsonString) as T;
-  } catch (parseError) {
-    console.error('Failed to parse JSON response:', content);
-    console.error('Parse error:', parseError);
-    throw new OpenAIError(
-      `Response is not valid JSON: ${content.substring(0, 200)}...`
-    );
+    try {
+      // Try to extract JSON from the response
+      const jsonMatch =
+        content.match(/```(?:json)?\s*(\{[\s\S]*\})\s*```/) ||
+        content.match(/(\{[\s\S]*\})/);
+
+      const jsonString = jsonMatch ? jsonMatch[1] : content.trim();
+
+      if (!jsonString) {
+        throw new OpenAIError('No valid JSON found in response');
+      }
+
+      return JSON.parse(jsonString) as T;
+    } catch (parseError) {
+      lastError = parseError;
+      console.error(
+        `Failed to parse JSON response (attempt ${attempt}):`,
+        content
+      );
+      console.error('Parse error:', parseError);
+    }
   }
+
+  throw new OpenAIError(
+    `Response is not valid JSON after 3 attempts: ${String(lastError)}`
+  );
 }

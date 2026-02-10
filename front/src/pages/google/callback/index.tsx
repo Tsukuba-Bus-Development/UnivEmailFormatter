@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 import { useOriginalQuery } from '../../../hooks/useOriginalQuery';
 
 // APIレスポンスの型定義
@@ -12,6 +13,7 @@ interface CallbackRequest {
 }
 
 function GoogleCallbackPage() {
+  const { t } = useTranslation();
   const { mutate: googleLogin } = useOriginalQuery().post<
     CallbackResponse,
     CallbackRequest
@@ -41,7 +43,7 @@ function GoogleCallbackPage() {
       }
     );
   }, [googleLogin]);
-  return <div>認証中...</div>;
+  return <div>{t('auth.authenticating')}</div>;
 }
 
 export default GoogleCallbackPage;

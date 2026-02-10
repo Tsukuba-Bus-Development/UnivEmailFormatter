@@ -1,5 +1,5 @@
 import { createFileRoute, useNavigate } from '@tanstack/react-router';
-import VisiterLayout from '../../layouts/visiter.tsx';
+import DashboardLayout from '../../layouts/dashboard.tsx';
 import { useState, useEffect } from 'react';
 import { supabase } from '../../lib/supabase';
 import GoogleAuthPage from '../../pages/google/auth/index.tsx';
@@ -69,8 +69,8 @@ const GoogleAuth = () => {
 
 export const Route = createFileRoute('/google/auth')({
   component: () => (
-    <VisiterLayout>
+    <DashboardLayout>
       <GoogleAuth />
-    </VisiterLayout>
+    </DashboardLayout>
   ),
 });

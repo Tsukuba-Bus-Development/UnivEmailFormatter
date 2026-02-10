@@ -1,78 +1,92 @@
+import { useNavigate } from '@tanstack/react-router';
+import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { supabase } from '../../lib/supabase';
+import type { Session } from '@supabase/supabase-js';
+import Button from '../../components/common/Button/Button.tsx';
+
 function App() {
+  const { t } = useTranslation();
+  const navigate = useNavigate();
+  const [session, setSession] = useState<Session | null>(null);
+
+  useEffect(() => {
+    supabase.auth.getSession().then(({ data: { session } }) => {
+      setSession(session);
+    });
+
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange((_event, session) => {
+      setSession(session);
+    });
+
+    return () => subscription.unsubscribe();
+  }, []);
+
+  const handleBack = () => {
+    if (session) {
+      navigate({ to: '/dashboard' });
+    } else {
+      navigate({ to: '/' });
+    }
+  };
+
   return (
     <div>
-      <h1>『Email Formatter』利用規約</h1>
+      <h1>{t('term.title')}</h1>
 
-      <p>
-        この利用規約（以下、「本規約」といいます）は、つくばバス開発
-        (仮)（以下、「当団体」といいます）が提供するサービス『Email
-        Formatter』（以下、「本サービス」といいます）の利用に関する条件を定めるものです。本サービスをご利用になる前に、本規約をよくお読みください。
-      </p>
+      <p>{t('term.intro')}</p>
 
       <hr />
 
-      <h3>第1条 本サービスの概要</h3>
-      <p>
-        本サービスは、ユーザーが入力したテキストを、特定の形式に整形（フォーマット）するツールです。本サービスは、あくまでテキストの整形を補助する目的で提供されるものであり、その内容の正確性、完全性、および有用性を保証するものではありません。
-      </p>
+      <h3>{t('term.article1.title')}</h3>
+      <p>{t('term.article1.content')}</p>
 
       <hr />
-      <h3>第2条 ユーザーの責任</h3>
-      <p>
-        本サービスの利用にあたり、ユーザーは以下の事項を遵守するものとします。
-      </p>
+      <h3>{t('term.article2.title')}</h3>
+      <p>{t('term.article2.intro')}</p>
       <ol>
         <li>
-          本サービスを通じて作成した文章の
-          <strong>
-            内容、表現、およびその使用方法について、一切の責任を負う
-          </strong>
-          ものとします。
+          <strong>{t('term.article2.item1')}</strong>
         </li>
         <li>
-          本サービスを利用して作成したメールを送信した結果、送信相手との間で生じたいかなる紛争、損害、損失についても、
-          <strong>当団体は一切の責任を負いません。</strong>
+          <strong>{t('term.article2.item2')}</strong>
         </li>
-        <li>
-          本サービスを、違法行為、または公序良俗に反する行為に利用しないこと。
-        </li>
+        <li>{t('term.article2.item3')}</li>
       </ol>
 
       <hr />
 
-      <h3>第3条 免責事項</h3>
+      <h3>{t('term.article3.title')}</h3>
       <p>
-        当団体は、本サービスの利用、または利用できなかったことによりユーザーに生じたいかなる損害についても、
-        <strong>一切の責任を負いません。</strong>{' '}
-        また、本サービスは予告なく内容を変更、停止、または終了することがあります。
+        <strong>{t('term.article3.content')}</strong>
       </p>
 
       <hr />
 
-      <h3>第4条 知的財産権</h3>
+      <h3>{t('term.article4.title')}</h3>
       <p>
-        <strong>
-          ユーザーが本サービスの機能を用いて作成した文章の著作権は、当該ユーザーに帰属します。
-        </strong>{' '}
-        ただし、本サービス自体のプログラム、デザイン、ロゴ等に関する著作権、商標権、その他一切の知的財産権は、すべて当団体または正当な権利者に帰属します。ユーザーは、これらの知的財産を当団体の承諾なく複製、改変、または再配布することはできません。
+        <strong>{t('term.article4.content')}</strong>
       </p>
 
       <hr />
 
-      <h3>第5条 規約の変更</h3>
-      <p>
-        当団体は、ユーザーへの事前の通知なく、本規約をいつでも変更できるものとします。本規約の変更後、ユーザーが本サービスを利用した場合、変更後の規約に同意したものとみなします。
-      </p>
+      <h3>{t('term.article5.title')}</h3>
+      <p>{t('term.article5.content')}</p>
 
       <hr />
 
-      <h3>第6条 準拠法および合意管轄</h3>
-      <p>
-        本規約は、日本法に準拠するものとします。本サービスに関連してユーザーと当団体との間で生じた紛争については、
-        <strong>東京地方裁判所</strong>を第一審の専属的合意管轄裁判所とします。
-      </p>
+      <h3>{t('term.article6.title')}</h3>
+      <p>{t('term.article6.content')}</p>
 
       <hr />
+
+      <div style={{ marginTop: '3rem', textAlign: 'center' }}>
+        <Button variant="outline" onClick={handleBack}>
+          {t('common.back')}
+        </Button>
+      </div>
     </div>
   );
 }

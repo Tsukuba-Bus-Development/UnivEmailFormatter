@@ -1,5 +1,20 @@
 import { useOriginalQuery } from '../hooks/useOriginalQuery';
 
+export interface EmailMetadata {
+  other_name: string;
+  other_relationship: string;
+  opening: string;
+  closing: string;
+  summary: string;
+  should_reply: string | null;
+  should_reply_contents?: {
+    points?: string[];
+    questions_to_answer?: string[];
+    actions_to_mention?: string[];
+    tone?: string;
+  } | null;
+}
+
 export interface Email {
   id: string;
   subject: string;
@@ -7,8 +22,10 @@ export interface Email {
   sender: string;
   recipient: string;
   date: string;
+  is_from_me?: boolean;
   category: 'unspecified';
   tone: 'unspecified';
+  metadata?: EmailMetadata;
 }
 
 interface CallbackResponse {
@@ -19,6 +36,8 @@ interface CallbackResponse {
     sender: string;
     recipient: string;
     date: string;
+    is_from_me?: boolean;
+    metadata?: EmailMetadata;
   }[];
 }
 
@@ -36,5 +55,6 @@ export const useGetEmails = () => {
     emails,
     isLoading: result.isLoading,
     isError: result.isError,
+    refetch: result.refetch,
   };
 };

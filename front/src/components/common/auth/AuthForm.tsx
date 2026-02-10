@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useNavigate } from '@tanstack/react-router';
+import { useTranslation } from 'react-i18next';
 import Button from '../Button/Button';
 import { supabase } from '../../../lib/supabase';
 import './AuthForm.css';
@@ -9,6 +10,7 @@ interface AuthFormProps {
 }
 
 const AuthForm = ({ onAuthSuccess }: AuthFormProps) => {
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -35,9 +37,7 @@ const AuthForm = ({ onAuthSuccess }: AuthFormProps) => {
       navigate({ to: '/dashboard' });
     } catch (error: unknown) {
       const message =
-        error instanceof Error
-          ? error.message
-          : 'ログイン中にエラーが発生しました。';
+        error instanceof Error ? error.message : t('auth.loginError');
       setError(message);
     } finally {
       setIsLoading(false);
@@ -65,36 +65,36 @@ const AuthForm = ({ onAuthSuccess }: AuthFormProps) => {
           onClick={handleBackToHome}
           disabled={isLoading}
         >
-          ← トップページに戻る
+          ← {t('auth.backToHome')}
         </Button>
       </div>
       <form className="login-form" onSubmit={handleSubmit}>
-        <h2>ログイン</h2>
-        <p className="form-subtitle">アカウントにログインしてご利用ください</p>
+        <h2>{t('auth.login')}</h2>
+        <p className="form-subtitle">{t('auth.loginSubtitle')}</p>
 
         <div className="input-group">
-          <label htmlFor="email">メールアドレス</label>
+          <label htmlFor="email">{t('auth.email')}</label>
           <input
             type="email"
             id="email"
             name="email"
             value={email}
             onChange={e => setEmail(e.target.value)}
-            placeholder="example@example.com"
+            placeholder={t('auth.emailPlaceholder')}
             required
             disabled={isLoading}
           />
         </div>
 
         <div className="input-group">
-          <label htmlFor="password">パスワード</label>
+          <label htmlFor="password">{t('auth.password')}</label>
           <input
             type="password"
             id="password"
             name="password"
             value={password}
             onChange={e => setPassword(e.target.value)}
-            placeholder="パスワードを入力"
+            placeholder={t('auth.passwordPlaceholder')}
             required
             disabled={isLoading}
             minLength={6}
@@ -113,10 +113,10 @@ const AuthForm = ({ onAuthSuccess }: AuthFormProps) => {
           {isLoading ? (
             <>
               <span className="loading-spinner"></span>
-              ログイン中...
+              {t('auth.loggingIn')}
             </>
           ) : (
-            'ログイン'
+            t('auth.loginButton')
           )}
         </Button>
 
@@ -127,19 +127,19 @@ const AuthForm = ({ onAuthSuccess }: AuthFormProps) => {
             className="forgot-password-button"
             disabled={isLoading}
           >
-            パスワードをお忘れですか？
+            {t('auth.forgotPassword')}
           </button>
         </div>
 
         <div className="auth-switch">
-          <p className="switch-text">アカウントをお持ちでない方</p>
+          <p className="switch-text">{t('auth.noAccount')}</p>
           <Button
             variant="outline"
             size="md"
             onClick={handleSwitchToSignup}
             disabled={isLoading}
           >
-            新規登録
+            {t('auth.signupButton')}
           </Button>
         </div>
       </form>

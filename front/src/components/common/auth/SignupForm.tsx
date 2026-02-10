@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { useNavigate } from '@tanstack/react-router';
+import { useTranslation } from 'react-i18next';
 import Button from '../Button/Button';
-import { supabase } from '../../../lib/supabase';
+import { authService } from '../../../services/authService';
 import './SignupForm.css';
 
 interface SignupFormProps {
@@ -10,6 +11,7 @@ interface SignupFormProps {
 }
 
 const SignupForm = ({ onSignupSuccess, onSwitchToLogin }: SignupFormProps) => {
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -17,6 +19,7 @@ const SignupForm = ({ onSignupSuccess, onSwitchToLogin }: SignupFormProps) => {
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState(false);
+  const [showDeliveryHelp, setShowDeliveryHelp] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -25,32 +28,27 @@ const SignupForm = ({ onSignupSuccess, onSwitchToLogin }: SignupFormProps) => {
 
     try {
       if (password !== confirmPassword) {
-        throw new Error('パスワードが一致しません');
+        throw new Error(t('auth.passwordMismatch'));
       }
 
       if (password.length < 6) {
-        throw new Error('パスワードは6文字以上で入力してください');
+        throw new Error(t('auth.passwordMinLength'));
       }
 
-      const { error } = await supabase.auth.signUp({
-        email,
-        password,
-        options: {
-          emailRedirectTo: `${window.location.origin}/confirm-email`,
-        },
-      });
+      const result = await authService.signUp(email, password);
 
-      if (error) {
-        throw new Error(error.message);
+      if (!result.success) {
+        throw new Error(result.error || t('auth.signupError'));
       }
 
       setSuccess(true);
+      setShowDeliveryHelp(false);
       onSignupSuccess?.();
     } catch (error: unknown) {
       const message =
         error instanceof Error
           ? error.message
-          : '登録処理中にエラーが発生しました。';
+          : t('auth.signupError');
       setError(message);
     } finally {
       setIsLoading(false);
@@ -75,24 +73,38 @@ const SignupForm = ({ onSignupSuccess, onSwitchToLogin }: SignupFormProps) => {
             onClick={handleBackToHome}
             disabled={isLoading}
           >
-            ← トップページに戻る
+            ← {t('auth.backToHome')}
           </Button>
         </div>
         <div className="signup-form success-state">
           <div className="success-icon">✓</div>
-          <h2>登録完了</h2>
+          <h2>{t('auth.signupComplete')}</h2>
           <p className="success-message">
-            確認メールを送信しました。
+            {t('auth.confirmationEmailSent')}
             <br />
-            メールボックスをご確認いただき、
+            {t('auth.checkMailbox')}
             <br />
-            メール内のリンクをクリックしてアカウントを有効化してください。
+            {t('auth.clickLinkToActivate')}
             <br />
             <br />
-            確認後はログイン画面からログインできます。
+            {t('auth.loginAfterConfirmation')}
           </p>
+          <div className="delivery-help">
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => setShowDeliveryHelp(prev => !prev)}
+            >
+              {t('auth.emailNotReceived')}
+            </Button>
+            {showDeliveryHelp && (
+              <p className="delivery-help-message">
+                {t('auth.checkSpamFolder')}
+              </p>
+            )}
+          </div>
           <Button variant="primary" size="md" onClick={handleSwitchToLogin}>
-            ログイン画面に戻る
+            {t('auth.backToLogin')}
           </Button>
         </div>
       </div>
@@ -108,57 +120,57 @@ const SignupForm = ({ onSignupSuccess, onSwitchToLogin }: SignupFormProps) => {
           onClick={handleBackToHome}
           disabled={isLoading}
         >
-          ← トップページに戻る
+          ← {t('auth.backToHome')}
         </Button>
       </div>
       <div className="signup-form">
         <div className="form-header">
-          <h2>新規登録</h2>
+          <h2>{t('auth.signup')}</h2>
           <p className="form-subtitle">
-            新しいアカウントを作成してご利用ください
+            {t('auth.signupSubtitle')}
           </p>
         </div>
 
         <form onSubmit={handleSubmit} className="signup-form-content">
           <div className="input-group">
-            <label htmlFor="email">メールアドレス</label>
+            <label htmlFor="email">{t('auth.email')}</label>
             <input
               type="email"
               id="email"
               name="email"
               value={email}
               onChange={e => setEmail(e.target.value)}
-              placeholder="example@example.com"
+              placeholder={t('auth.emailPlaceholder')}
               required
               disabled={isLoading}
             />
           </div>
 
           <div className="input-group">
-            <label htmlFor="password">パスワード</label>
+            <label htmlFor="password">{t('auth.password')}</label>
             <input
               type="password"
               id="password"
               name="password"
               value={password}
               onChange={e => setPassword(e.target.value)}
-              placeholder="6文字以上のパスワード"
+              placeholder={t('auth.passwordPlaceholderSignup')}
               required
               disabled={isLoading}
               minLength={6}
             />
-            <small className="password-hint">6文字以上で入力してください</small>
+            <small className="password-hint">{t('auth.passwordMinLengthHint')}</small>
           </div>
 
           <div className="input-group">
-            <label htmlFor="confirmPassword">パスワード確認</label>
+            <label htmlFor="confirmPassword">{t('auth.confirmPassword')}</label>
             <input
               type="password"
               id="confirmPassword"
               name="confirmPassword"
               value={confirmPassword}
               onChange={e => setConfirmPassword(e.target.value)}
-              placeholder="パスワードを再入力"
+              placeholder={t('auth.confirmPasswordPlaceholder')}
               required
               disabled={isLoading}
               minLength={6}
@@ -179,22 +191,22 @@ const SignupForm = ({ onSignupSuccess, onSwitchToLogin }: SignupFormProps) => {
             {isLoading ? (
               <>
                 <span className="loading-spinner"></span>
-                登録中...
+                {t('auth.signingUp')}
               </>
             ) : (
-              'アカウントを作成'
+              t('auth.createAccount')
             )}
           </Button>
 
           <div className="form-footer">
-            <p className="switch-text">すでにアカウントをお持ちの方</p>
+            <p className="switch-text">{t('auth.alreadyHaveAccount')}</p>
             <Button
               variant="outline"
               size="md"
               onClick={handleSwitchToLogin}
               disabled={isLoading}
             >
-              ログイン
+              {t('auth.login')}
             </Button>
           </div>
         </form>

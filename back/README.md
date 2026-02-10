@@ -162,4 +162,5 @@ This project is licensed under the ISC License.
 
 ## 👥 Author
 
-**Tsukuba Bus Development**
+**Tsukuba Bus Development (Temporary)**
+

@@ -291,6 +291,20 @@
   font-size: 1rem;
 }
 
+.delivery-help {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.delivery-help-message {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #7f8c8d;
+}
+
 .switch-to-login-button {
   background: #3498db;
   color: white;

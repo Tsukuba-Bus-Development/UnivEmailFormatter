@@ -51,6 +51,26 @@
   border: 1px solid rgba(15, 63, 126, 0.06);
 }
 
+/* ダッシュボード内の入力セクション：カードスタイルを無効化（EmailEditorがカードスタイルを持っているため） */
+.is-dashboard .input-section,
+.is-dashboard ~ * .input-section,
+.main-content .input-section {
+  background: transparent;
+  border-radius: 0;
+  padding: 0;
+  box-shadow: none;
+  backdrop-filter: none;
+  border: none;
+}
+
+/* ダッシュボード内の.app：横幅を最大にする */
+.is-dashboard .app,
+.is-dashboard ~ * .app {
+  max-width: none;
+  width: 100%;
+  padding: 1.5rem;
+}
+
 /* メール履歴オプション */
 .email-history-options {
   margin: 1.5rem 0;

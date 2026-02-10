@@ -18,6 +18,16 @@ export default [
         Buffer: 'readonly',
         __dirname: 'readonly',
         __filename: 'readonly',
+        // Cloudflare Workers globals
+        Request: 'readonly',
+        Response: 'readonly',
+        Headers: 'readonly',
+        URL: 'readonly',
+        URLSearchParams: 'readonly',
+        fetch: 'readonly',
+        crypto: 'readonly',
+        FormData: 'readonly',
+        Blob: 'readonly',
       },
     },
     plugins: {
@@ -25,14 +35,16 @@ export default [
     },
     rules: {
       '@typescript-eslint/no-unused-vars': [
-        'error',
-        { argsIgnorePattern: '^_' },
+        'warn',
+        {
+          argsIgnorePattern: '^_',
+          varsIgnorePattern: '^_',
+        },
       ],
       '@typescript-eslint/explicit-function-return-type': 'off',
       '@typescript-eslint/explicit-module-boundary-types': 'off',
       '@typescript-eslint/no-explicit-any': 'warn',
       'no-unused-vars': 'off', // Disable base rule in favor of TypeScript version
-      '@typescript-eslint/no-unused-vars': "warn",
     },
   },
   {

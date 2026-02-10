@@ -1,11 +1,13 @@
 import { createFileRoute, useNavigate } from '@tanstack/react-router';
 import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import VisiterLayout from '../layouts/visiter.tsx';
 import Button from '../components/common/Button/Button';
 import { supabase } from '../lib/supabase';
 import './reset-password.css';
 
 const ResetPassword = () => {
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
@@ -43,11 +45,11 @@ const ResetPassword = () => {
 
     try {
       if (password !== confirmPassword) {
-        throw new Error('パスワードが一致しません');
+        throw new Error(t('auth.passwordMismatch'));
       }
 
       if (password.length < 6) {
-        throw new Error('パスワードは6文字以上で入力してください');
+        throw new Error(t('auth.passwordMinLength'));
       }
 
       const { error } = await supabase.auth.updateUser({
@@ -63,7 +65,7 @@ const ResetPassword = () => {
       const message =
         error instanceof Error
           ? error.message
-          : 'パスワード更新中にエラーが発生しました。';
+          : t('auth.passwordUpdateError');
       setError(message);
     } finally {
       setIsLoading(false);
@@ -83,20 +85,20 @@ const ResetPassword = () => {
       <div className="reset-password-container">
         <div className="back-button-container">
           <Button variant="secondary" size="sm" onClick={handleBackToHome}>
-            ← トップページに戻る
+            ← {t('auth.backToHome')}
           </Button>
         </div>
 
         <div className="reset-password-form success">
           <div className="success-icon">✓</div>
-          <h2>パスワードリセット完了</h2>
+          <h2>{t('auth.passwordResetComplete')}</h2>
           <p className="success-message">
-            パスワードが正常に更新されました。
+            {t('auth.passwordUpdatedSuccessfully')}
             <br />
-            新しいパスワードでログインしてください。
+            {t('auth.loginWithNewPassword')}
           </p>
           <Button variant="primary" size="lg" onClick={handleGoToLogin}>
-            ログインする
+            {t('auth.login')}
           </Button>
         </div>
       </div>
@@ -112,23 +114,23 @@ const ResetPassword = () => {
           onClick={handleBackToHome}
           disabled={isLoading}
         >
-          ← トップページに戻る
+          ← {t('auth.backToHome')}
         </Button>
       </div>
 
       <div className="reset-password-form">
-        <h2>新しいパスワードを設定</h2>
-        <p className="form-subtitle">新しいパスワードを入力してください。</p>
+        <h2>{t('auth.setNewPassword')}</h2>
+        <p className="form-subtitle">{t('auth.enterNewPassword')}</p>
 
         <form onSubmit={handleSubmit}>
           <div className="input-group">
-            <label htmlFor="password">新しいパスワード</label>
+            <label htmlFor="password">{t('auth.newPassword')}</label>
             <input
               type="password"
               id="password"
               value={password}
               onChange={e => setPassword(e.target.value)}
-              placeholder="新しいパスワードを入力"
+              placeholder={t('auth.newPasswordPlaceholder')}
               required
               disabled={isLoading}
               minLength={6}
@@ -136,13 +138,13 @@ const ResetPassword = () => {
           </div>
 
           <div className="input-group">
-            <label htmlFor="confirmPassword">パスワード確認</label>
+            <label htmlFor="confirmPassword">{t('auth.confirmPassword')}</label>
             <input
               type="password"
               id="confirmPassword"
               value={confirmPassword}
               onChange={e => setConfirmPassword(e.target.value)}
-              placeholder="パスワードを再入力"
+              placeholder={t('auth.confirmPasswordPlaceholder')}
               required
               disabled={isLoading}
               minLength={6}
@@ -161,10 +163,10 @@ const ResetPassword = () => {
             {isLoading ? (
               <>
                 <span className="loading-spinner"></span>
-                更新中...
+                {t('auth.updating')}
               </>
             ) : (
-              'パスワードを更新'
+              t('auth.updatePassword')
             )}
           </Button>
         </form>

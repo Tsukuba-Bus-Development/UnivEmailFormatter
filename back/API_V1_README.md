@@ -16,6 +16,7 @@ back/src/
     └── v1/
         ├── index.ts               # v1ルーター統合
         ├── auth.ts                # 認証関連エンドポイント（認証不要）
+        ├── support.ts             # サポートエージェント（認証不要）
         └── user.ts                # ユーザー関連エンドポイント（認証必須）
 ```
 
@@ -33,6 +34,10 @@ back/src/
 - `POST /api/v1/user/logout` - ログアウト
 - `GET /api/v1/user/session` - セッション確認
 - `POST /api/v1/user/analytics` - メール校正（認証版）
+
+#### `/api/v1/support` - 認証不要
+
+- `POST /api/v1/support` - サポート依頼の受付
 
 ### 既存エンドポイント（下位互換性のため維持）
 
@@ -148,6 +153,19 @@ curl -X POST http://localhost:8787/api/v1/user/analytics \
   }'
 ```
 
+#### サポート依頼（認証不要）
+
+```bash
+curl -X POST http://localhost:8787/api/v1/support \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "Taro",
+    "email": "taro@example.com",
+    "subject": "ログインできない",
+    "message": "認証エラーが出ます。"
+  }'
+```
+
 ## 環境変数
 
 以下の環境変数が必要です（`.dev.vars`または環境変数で設定）：
@@ -196,4 +214,3 @@ CLAUDE_API_KEY=your_claude_api_key (optional)
 - ✅ 認証ミドルウェアで統一的な認証処理
 - ✅ 将来の拡張に対応した柔軟な構造
 - ✅ 下位互換性を保ちながら段階的な移行が可能
-

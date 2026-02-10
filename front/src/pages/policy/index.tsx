@@ -1,83 +1,104 @@
+import { useNavigate } from '@tanstack/react-router';
+import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { supabase } from '../../lib/supabase';
+import type { Session } from '@supabase/supabase-js';
+import Button from '../../components/common/Button/Button.tsx';
+
 function App() {
+  const { t } = useTranslation();
+  const navigate = useNavigate();
+  const [session, setSession] = useState<Session | null>(null);
+
+  useEffect(() => {
+    supabase.auth.getSession().then(({ data: { session } }) => {
+      setSession(session);
+    });
+
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange((_event, session) => {
+      setSession(session);
+    });
+
+    return () => subscription.unsubscribe();
+  }, []);
+
+  const handleBack = () => {
+    if (session) {
+      navigate({ to: '/dashboard' });
+    } else {
+      navigate({ to: '/' });
+    }
+  };
+
   return (
     <div>
-      <h1>プライバシーポリシー</h1>
-      つくばバス開発 (仮)（以下、「当団体」といいます）
-      はユーザーから情報を取得・保持・利用することがあります。このポリシーは、このような場合にあなたの個人情報がどのように取り扱われるのかを説明します。
-      このポリシー（以下、「本ポリシー」や「当ポリシー」ともいいます。）は、当団体
-      の全てのプラットフォーム上の全てのサービス（以下、総じて「本サービス」といいます。）とそのコンテンツを利用する場合に適用されます。また、本ポリシーの定めと個別のポリシーや規約、契約の定めが相互に矛盾又は抵触する場合には、個別のポリシーや規約、契約の定めが優先するものとします。
-      <h2>用語の定義</h2>
-      <p>本ポリシーで使用する用語は各々以下に定める意味です。</p>
+      <h1>{t('policy.title')}</h1>
+      <p>{t('policy.intro1')}</p>
+      <p>{t('policy.intro2')}</p>
+      <h2>{t('policy.definitions.title')}</h2>
+      <p>{t('policy.definitions.intro')}</p>
       <br />
       {/* use table */}
       <table>
         <thead>
           <tr>
-            <th>用語</th>
-            <th>定義</th>
+            <th>{t('policy.definitions.term')}</th>
+            <th>{t('policy.definitions.definition')}</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td>個人情報</td>
-            <td>
-              生存する個人に関する情報であって、特定の個人を識別できる情報及び当該情報単体から特定の個人を識別できる情報。
-            </td>
+            <td>{t('policy.definitions.personalInfo')}</td>
+            <td>{t('policy.definitions.personalInfoDef')}</td>
           </tr>
           <tr>
-            <td>ユーザー</td>
-            <td>本サービスを利用する者</td>
+            <td>{t('policy.definitions.user')}</td>
+            <td>{t('policy.definitions.userDef')}</td>
           </tr>
           <tr>
-            <td>コンテンツ</td>
-            <td>
-              本サービスで表示・提供されるテキスト、写真、音声、動画、その他作品などの全ての情報
-            </td>
+            <td>{t('policy.definitions.content')}</td>
+            <td>{t('policy.definitions.contentDef')}</td>
           </tr>
           <tr>
-            <td>アカウント</td>
-            <td>
-              本サービスのいくつかを利用するときに必要な権限とその認証情報
-            </td>
+            <td>{t('policy.definitions.account')}</td>
+            <td>{t('policy.definitions.accountDef')}</td>
           </tr>
           <tr>
-            <td>規約等</td>
-            <td>本サービスに適用される利用規約、ポリシーなど</td>
+            <td>{t('policy.definitions.terms')}</td>
+            <td>{t('policy.definitions.termsDef')}</td>
           </tr>
         </tbody>
       </table>
-      <h2>情報の収集</h2>
-      <p>本サービスでは以下の情報を収集します。</p>
+      <h2>{t('policy.collection.title')}</h2>
+      <p>{t('policy.collection.intro')}</p>
       <p>
-        個人情報の利用目的
-        本サービスでは収集した個人情報をそれぞれ次の目的とそれに付帯する活動の範囲内で利用します。
+        <strong>{t('policy.collection.purpose')}</strong>
+        {t('policy.collection.purposeContent')}
       </p>
-      <p>
-        本ポリシーに記載していない内容や目的でユーザーの個人情報を収集・利用する場合には、事前にユーザーの同意をいただきます。
-      </p>
-      <p>
-        個人情報の開示・訂正・削除 当団体
-        は、個人情報保護法の定めに基いて個人情報の訂正・開示・削除を請求されたときには、ユーザーご本人からのご請求であることを確認し、ユーザーに対し、請求を受けてから合理的な期間内に開示を行います。また、当該個人情報が存在しないときにはその旨を通知いたします。ただし、個人情報保護法その他の法令によって開示の義務を負わない場合は、この限りではありません。
-      </p>
-      <p>
-        第三者との情報共有 原則として 当団体
-        が個人情報を第三者と共有することはありません。ただし、次のいずれかの例外に該当する場合はこの限りではありません。なお、共有する第三者には日本国外にある者も含みます。
-      </p>
-      <h2>お問い合わせ</h2>
-      苦情のお申出その他利用者情報の取扱いに関するお問い合わせは、下記までお願いいたします。
+      <p>{t('policy.collection.consent')}</p>
+      <p>{t('policy.collection.disclosure')}</p>
+      <p>{t('policy.collection.sharing')}</p>
+      <h2>{t('policy.contact.title')}</h2>
+      <p>{t('policy.contact.content')}</p>
       <br />
-      [ウェブ] https://tsukuba.f5.si/ <br />
-      [電子メール] tsukubus+privacy@u.tsukuba.ac.jp
-      <h2>準拠法</h2>
-      <p>このポリシーは日本法に準拠し、また日本法に従って解釈されます。</p>
+      {t('policy.contact.web')} <br />
+      {t('policy.contact.email')}
+      <h2>{t('policy.law.title')}</h2>
+      <p>{t('policy.law.content')}</p>
       <p>
-        分離可能性
-        このポリシーの、一部の定めが無効、違法または強制執行不可能であると判断された場合であっても、その他の定めは何ら影響を受けないものとします。
+        <strong>{t('policy.law.severability')}</strong>
+        {t('policy.law.severabilityContent')}
       </p>
-      <h2>ポリシーの変更</h2>
-      当団体
-      はこのポリシーを変更することができるものとします。なお、本ポリシーを変更しようとする場合には、変更が効力を発する日の7日以上前にウェブサイトへの掲載またはユーザー宛の電子メールでの通知等の方法でユーザーに周知させるものとします。ユーザーは、変更後の新しいポリシーが効力を発した後に本サービスへのアクセスまたは本サービスの利用を継続することによって、変更後のポリシーに同意したものとみなされます。
-      <p>発効日 このポリシーは、2025年9月19日から発効します。</p>
+      <h2>{t('policy.changes.title')}</h2>
+      <p>{t('policy.changes.content')}</p>
+      <p>{t('policy.changes.effectiveDate')}</p>
+      <div style={{ marginTop: '3rem', textAlign: 'center' }}>
+        <Button variant="outline" onClick={handleBack}>
+          {t('common.back')}
+        </Button>
+      </div>
     </div>
   );
 }

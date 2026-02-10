@@ -1,0 +1,551 @@
+{
+  "common": {
+    "loading": "Loading...",
+    "back": "Back",
+    "submit": "Submit",
+    "cancel": "Cancel",
+    "save": "Save",
+    "delete": "Delete",
+    "edit": "Edit",
+    "reset": "Reset",
+    "copy": "Copy",
+    "close": "Close"
+  },
+  "auth": {
+    "login": "Login",
+    "logout": "Logout",
+    "signup": "Sign Up",
+    "email": "Email Address",
+    "password": "Password",
+    "forgotPassword": "Forgot your password?",
+    "loginSuccess": "Login successful",
+    "loginError": "An error occurred during login.",
+    "loginButton": "Login",
+    "loggingIn": "Logging in...",
+    "backToHome": "Back to Home",
+    "loginSubtitle": "Please log in to your account to continue",
+    "emailPlaceholder": "example@example.com",
+    "passwordPlaceholder": "Enter your password",
+    "passwordPlaceholderSignup": "Password (6+ characters)",
+    "passwordMinLengthHint": "Please enter at least 6 characters",
+    "confirmPassword": "Confirm Password",
+    "confirmPasswordPlaceholder": "Re-enter your password",
+    "passwordMismatch": "Passwords do not match",
+    "passwordMinLength": "Password must be at least 6 characters",
+    "signupError": "An error occurred during signup.",
+    "signingUp": "Signing up...",
+    "createAccount": "Create Account",
+    "signupSubtitle": "Create a new account to get started",
+    "signupComplete": "Registration Complete",
+    "confirmationEmailSent": "We have sent a confirmation email.",
+    "checkMailbox": "Please check your mailbox",
+    "clickLinkToActivate": "and click the link in the email to activate your account.",
+    "loginAfterConfirmation": "After confirmation, you can log in from the login screen.",
+    "emailNotReceived": "Didn't receive it?",
+    "checkSpamFolder": "Please check your spam folder.",
+    "backToLogin": "Back to Login",
+    "alreadyHaveAccount": "Already have an account?",
+    "noAccount": "Don't have an account?",
+    "signupButton": "Sign Up",
+    "confirmingEmail": "Confirming email...",
+    "pleaseWait": "Please wait a moment.",
+    "loginComplete": "Login completed successfully.",
+    "emailConfirmed": "Email address has been confirmed successfully.",
+    "userInfoError": "Unable to retrieve user information.",
+    "invalidConfirmationLink": "The email confirmation link is invalid or has expired. Please try again.",
+    "confirmationError": "An error occurred during email confirmation.",
+    "loginCompleteTitle": "Login Complete",
+    "emailConfirmationComplete": "Email Confirmation Complete",
+    "emailConfirmationError": "Email Confirmation Error",
+    "goToDashboard": "Go to Dashboard",
+    "passwordUpdateError": "An error occurred while updating password.",
+    "passwordResetComplete": "Password Reset Complete",
+    "passwordUpdatedSuccessfully": "Password has been updated successfully.",
+    "loginWithNewPassword": "Please log in with your new password.",
+    "setNewPassword": "Set New Password",
+    "enterNewPassword": "Please enter your new password.",
+    "newPassword": "New Password",
+    "newPasswordPlaceholder": "Enter new password",
+    "updating": "Updating...",
+    "updatePassword": "Update Password",
+    "passwordResetError": "An error occurred during password reset.",
+    "emailSent": "Email Sent",
+    "passwordResetEmailSent": "We have sent a password reset email.",
+    "clickLinkToResetPassword": "Please check your mailbox and click the link in the email to reset your password.",
+    "resetPassword": "Reset Password",
+    "enterRegisteredEmail": "Please enter your registered email address.",
+    "passwordResetLinkWillBeSent": "We will send you a password reset link.",
+    "sending": "Sending...",
+    "sendResetEmail": "Send Reset Email",
+    "rememberPassword": "Remembered your password?",
+    "authenticating": "Authenticating..."
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "inputSection": {
+      "title": "Text Input",
+      "recipient": "Recipient",
+      "recipientOptions": {
+        "colleague": "Colleague",
+        "superior": "Superior",
+        "subordinate": "Subordinate",
+        "customer": "Customer",
+        "senior": "Senior",
+        "professor": "Professor"
+      },
+      "emailHistory": {
+        "enabled": "Fix style variations from past emails (enabled)",
+        "description": "We will proofread according to your usual writing style (will integrate with Gmail API in the future)",
+        "analysisPreview": "Analysis Preview",
+        "referenceCount": "Reference Email Count",
+        "mostCommonGreeting": "Most Common Greeting",
+        "mostCommonClosing": "Most Common Closing",
+        "politenessLevel": "Politeness Level Usage",
+        "emailList": "Reference Email List (click to expand)",
+        "recipientLabel": "Recipient",
+        "moreEmails": "{{count}} more..."
+      },
+      "emailBody": "Email Body",
+      "emailBodyPlaceholder": "Enter the email text you want to proofread...",
+      "correctButton": "Proofread Text",
+      "analyzing": "Analyzing...",
+      "resetButton": "Reset"
+    },
+    "emailEditor": {
+      "addReplyTo": "Select Email to Reply",
+      "selectRecipient": "Select Recipient",
+      "generateFromPrompt": "Generate Body from Subject",
+      "createReply": "Select Email to Create Reply",
+      "commonTemplate": "Select Common Template",
+      "autoGenerateTemplate": "Auto Generate Template",
+      "correct": "Proofread",
+      "changeSelectedEmail": "Change selected email",
+      "removeSelectedEmail": "Remove selected email",
+      "changeSelectedRecipient": "Change selected recipient",
+      "removeSelectedRecipient": "Remove selected recipient",
+      "loadingEmails": "Loading emails..."
+    },
+    "emailSelectModal": {
+      "title": "Select Email to Reply",
+      "noEmails": "No emails available",
+      "noSubject": "(No subject)",
+      "threadCount": "{{count}} messages in thread",
+      "connectGoogle": "Sign in with Google",
+      "connecting": "Connecting..."
+    },
+    "recipientSelectModal": {
+      "title": "Select Recipient",
+      "noRecipients": "No recipients available",
+      "emailCount": "{{count}} emails",
+      "connectGoogle": "Sign in with Google",
+      "connecting": "Connecting...",
+      "basicProfiles": "Basic Profiles",
+      "customProfiles": "Custom Profiles",
+      "historyProfiles": "From Email History",
+      "fromHistory": "History",
+      "createProfile": "Create New",
+      "noCustomProfiles": "No custom profiles",
+      "confirmDelete": "Are you sure you want to delete this profile?",
+      "moveUp": "Move Up",
+      "moveDown": "Move Down"
+    },
+    "replyCreateModal": {
+      "title": "Create Reply",
+      "originalEmail": "Original Email",
+      "sender": "Sender",
+      "subject": "Subject",
+      "summary": "Summary",
+      "instructions": "Reply Instructions",
+      "points": "Key Points",
+      "questionsToAnswer": "Questions to Answer",
+      "actionsToMention": "Actions to Mention",
+      "tone": "Tone",
+      "noInstructions": "No reply instructions",
+      "answers": "Answers",
+      "answerPlaceholder": "Enter your answer to this question",
+      "additionalNotes": "Additional Notes",
+      "additionalNotesPlaceholder": "Add anything else you want to mention...",
+      "replyBody": "Reply Body",
+      "generateReply": "Generate Reply",
+      "useReply": "Use",
+      "cancel": "Cancel",
+      "generating": "Generating...",
+      "generateFailed": "Failed to generate reply. Please try again."
+    },
+    "profileEditModal": {
+      "createTitle": "Create Profile",
+      "editTitle": "Edit Profile",
+      "displayNameLabel": "Display Name",
+      "displayNamePlaceholder": "e.g., John Doe",
+      "emailLabel": "Email Address",
+      "emailPlaceholder": "e.g., john@example.com",
+      "relationshipLabel": "Relationship",
+      "relationshipPlaceholder": "e.g., Superior, Colleague, Customer (suggestions will appear as you type)",
+      "descriptionLabel": "Description",
+      "descriptionPlaceholder": "Notes or remarks (optional)",
+      "displayNameRequired": "Please enter a display name"
+    },
+    "correctionModal": {
+      "applied": "Applied",
+      "useSuggestion": "Use this suggestion",
+      "undo": "Undo"
+    },
+    "results": {
+      "title": "Proofreading Results",
+      "foundCorrections": "{{count}} correction suggestions found. Click highlighted sections to view correction suggestions.",
+      "acceptAll": "Accept All",
+      "rejectAll": "Reject All",
+      "showDiff": "Show All Differences",
+      "hideDiff": "Hide Differences",
+      "correctionTypes": {
+        "grammar": "Grammar",
+        "spelling": "Spelling",
+        "inappropriate_keigo": "Inappropriate Honorifics",
+        "punctuation": "Punctuation",
+        "word_choice": "Word Choice",
+        "sentence_structure": "Sentence Structure"
+      },
+      "originalText": "Original Text",
+      "selectSuggestion": "Please select a correction suggestion:",
+      "suggestionTitle": "Suggestion",
+      "recommended": "Recommended",
+      "alternatives": "Alternatives",
+      "confidence": "Confidence",
+      "accept": "Accept This Suggestion",
+      "reject": "Reject",
+      "switchToReject": "Switch to Reject",
+      "switchToUndecided": "Switch to Undecided",
+      "clearPreview": "Clear Preview",
+      "diffView": {
+        "title": "All Differences",
+        "original": "Original Text",
+        "corrected": "Corrected Text (current acceptance state)"
+      },
+      "finalResult": {
+        "title": "Corrected Text",
+        "placeholder": "Select correction suggestions to display the corrected text here.\nHover over red text to view correction suggestions. Please select the correction suggestion that suits you.",
+        "copyButton": "Copy to Clipboard"
+      }
+    },
+    "errors": {
+      "emptyText": "Please enter the email text you want to proofread.",
+      "correctionError": "An error occurred during proofreading.",
+      "networkError": "A network error occurred. Please check your internet connection.",
+      "serverError": "A server error occurred. Please try again later.",
+      "serviceBusy": "The AI proofreading service is busy. Please try again later.",
+      "serviceUnavailable": "The AI proofreading service is temporarily unavailable. Please try again later.",
+      "invalidResponse": "Invalid API response format",
+      "reloadFailed": "Failed to reload email list",
+      "reloadFailedAlert": "Failed to reload email list.",
+      "correctionRequestFailed": "Failed to send correction request",
+      "profileCreateFailed": "Failed to create profile",
+      "profileUpdateFailed": "Failed to update profile",
+      "profileDeleteFailed": "Failed to delete profile"
+    },
+    "sender": {
+      "label": "Sender",
+      "notSpecified": "Not Specified",
+      "allEmails": "All Emails",
+      "helperText": {
+        "notSpecified": "Selecting a sender allows proofreading with reference to past emails",
+        "all": "All past emails: referencing {{count}} emails",
+        "specific": "Past emails from this sender: referencing {{count}} emails"
+      },
+      "options": {
+        "notSpecified": "Not Specified",
+        "notSpecifiedDesc": "Proofreading without referencing past emails",
+        "all": "All Emails",
+        "allDesc": "{{count}} past emails"
+      }
+    }
+  },
+  "language": {
+    "switch": "Switch Language",
+    "japanese": "日本語",
+    "english": "English"
+  },
+  "landing": {
+    "hero": {
+      "title": "AI-Powered Email Proofreading\nwith Perfect Honorifics",
+      "subtitle": "Polish your business emails with appropriate politeness levels for each recipient. Start for free.",
+      "emailPlaceholder": "example@email.com",
+      "ctaButton": "Start Free",
+      "demoButton": "See Demo",
+      "demoOriginal": "Can you join the meeting tomorrow?",
+      "demoCorrected": "Would you be available to join the meeting tomorrow?"
+    },
+    "demo": {
+      "title": "Try it now",
+      "noCorrections": "No corrections found. Great writing!"
+    },
+    "features": {
+      "aiCorrection": {
+        "title": "AI Proofreading",
+        "description": "Advanced AI technology automatically checks grammar, honorifics, and expressions to improve your writing."
+      },
+      "recipientBased": {
+        "title": "Recipient-Based Honorifics",
+        "description": "Get appropriate politeness level suggestions based on your relationship with the recipient - boss, colleague, or client."
+      },
+      "individualCheck": {
+        "title": "Accept/Reject Per Suggestion",
+        "description": "Review each suggestion one by one and choose to accept or reject with a single click."
+      },
+      "multiSuggestions": {
+        "title": "Multiple Wording Options",
+        "description": "Choose the best fit from several alternative phrasings for each correction point."
+      },
+      "pastEmailLearning": {
+        "title": "Style Learning from Past Emails",
+        "description": "Analyze your sent mail history (Gmail) to reflect your personal tone and word choice in suggestions."
+      },
+      "easyUse": {
+        "title": "Easy to Use",
+        "description": "Simply enter your text to get instant proofreading results. Choose from multiple correction suggestions."
+      }
+    },
+    "howItWorks": {
+      "title": "Easy 3-Step Process",
+      "step1": {
+        "title": "Enter Text",
+        "description": "Enter the email text you want to proofread"
+      },
+      "step2": {
+        "title": "Select Recipient",
+        "description": "Choose: boss, colleague, client, etc."
+      },
+      "step3": {
+        "title": "Review Results",
+        "description": "Review and accept AI suggestions"
+      }
+    },
+    "testimonials": {
+      "title": "What Users Say",
+      "items": [
+        {
+          "content": "I wasn't confident about using honorifics, but this tool has significantly improved my business emails. It's especially helpful for emails to my boss.",
+          "author": "Tanaka",
+          "role": "Sales, 3rd Year"
+        },
+        {
+          "content": "As a non-native speaker, writing emails in Japanese was difficult, but this tool teaches me the right honorifics so I can send emails with confidence.",
+          "author": "Lee",
+          "role": "Engineer"
+        }
+      ]
+    },
+    "faq": {
+      "title": "Frequently Asked Questions",
+      "items": [
+        {
+          "question": "Is it free to use?",
+          "answer": "Yes, basic features are free. You can even try it without creating an account."
+        },
+        {
+          "question": "How is my input text handled?",
+          "answer": "Your input text is only used for proofreading and is not stored on our servers. We prioritize your privacy."
+        },
+        {
+          "question": "What types of text are supported?",
+          "answer": "The input text will be handled appropriately in accordance with our privacy policy for the purpose of proofreading. Please refer to the privacy policy for details."
+        },
+        {
+          "question": "How accurate is the proofreading?",
+          "answer": "We use the latest AI technology for high-accuracy proofreading. However, we recommend users make the final judgment."
+        }
+      ]
+    },
+    "finalCta": {
+      "title": "Try Email Proofreading for Free",
+      "subtitle": "Create an account to access more convenient features",
+      "button": "Start Free"
+    }
+  },
+  "top": {
+    "title": "Email Formatter ~AI Writing Tool~",
+    "subtitle": "Make your writing more polite with appropriate honorifics.",
+    "marketingTitle": "High-performance email proofreading web app - try without login",
+    "inputSection": {
+      "title": "Text Input",
+      "recipient": "Recipient",
+      "recipientHelper": "Select appropriate honorific level based on relationship",
+      "emailBody": "Email Body",
+      "emailBodyPlaceholder": "Enter the email text you want to proofread...",
+      "sampleText": "Hello,\n\nI would like to update you on the project progress. Everything is going smoothly so far, and we expect to complete the first phase by next week.\n\nIf you have any additional requests, please let me know at your earliest convenience.\n\nThank you for your continued support.",
+      "correctButton": "Proofread Text",
+      "analyzing": "Analyzing...",
+      "resetButton": "Reset",
+      "loginPrompt": "Log in to choose specific recipients"
+    },
+    "results": {
+      "title": "Proofreading Results",
+      "foundCorrections": "{{count}} correction suggestions found. Click highlighted sections to view correction suggestions.",
+      "acceptAll": "Accept All",
+      "rejectAll": "Reject All",
+      "showDiff": "Show All Differences",
+      "hideDiff": "Hide Differences",
+      "diffView": {
+        "title": "All Differences",
+        "original": "Original Text",
+        "corrected": "Corrected Text (current acceptance state)"
+      },
+      "finalResult": {
+        "title": "Corrected Text",
+        "placeholder": "Select correction suggestions to display the corrected text here.\nHover over red text to view correction suggestions. Please select the correction suggestion that suits you.",
+        "copyButton": "Copy to Clipboard"
+      }
+    },
+    "demo": {
+      "windowTitle": "Free trial - New Message",
+      "toLabel": "To:",
+      "generateFromPrompt": "Generate from prompt",
+      "comingSoon": "Coming soon!",
+      "copy": "Copy",
+      "copied": "Copied",
+      "useSuggestion": "Use this suggestion",
+      "applied": "Applied",
+      "undo": "Undo",
+      "manualPlaceholder": "Add your own edit (coming soon)",
+      "manualTitle": "Please edit directly in the textarea",
+      "close": "Close",
+      "correct": "Proofread",
+      "recorrect": "Re-run proofreading",
+      "aiDisclaimer": "AI-generated answers may be inaccurate, so please double-check important information yourself.",
+      "emailRequired": "Please enter your email address.",
+      "magicLinkSent": "We sent a signup link to your email.",
+      "magicLinkFailed": "Failed to send the link. Please try again later.",
+      "sendingLink": "Sending..."
+    }
+  },
+  "layout": {
+    "footer": {
+      "term": "Terms of Service",
+      "policy": "Privacy Policy",
+      "copyright": "© 2025 Tsukuba Bus Development (Provisional)"
+    },
+    "sidebar": {
+      "title": "Email Formatter",
+      "tagline": "~AI Writing Tool~",
+      "subtitle": "Make your writing more polite with appropriate honorifics.",
+      "account": "Account",
+      "support": "Support",
+      "supportAriaLabel": "Contact Support",
+      "mailFetch": "Fetch Emails",
+      "mailFetchHelper": "Open Gmail integration screen to fetch past emails",
+      "recipient": "Recipient",
+      "reload": "Reload",
+      "reloading": "Reloading...",
+      "reloadAriaLabel": "Reload emails",
+      "menuOpen": "Open Menu",
+      "sidebarToggle": "Toggle Sidebar",
+      "mainContent": "Main Content",
+      "settings": "Settings",
+      "comingSoon": "Coming Soon"
+    }
+  },
+  "support": {
+    "title": "Support Chat",
+    "subtitle": "Please share your inquiries and feedback",
+    "welcomeSupport": "Thank you for your inquiry. This is an automated support assistant.\nPlease enter your questions or concerns, or select from the options below.",
+    "welcomeFeedback": "Please share any concerns, requests, or feedback you may have!",
+    "placeholderSupport": "Please enter your inquiry",
+    "placeholderFeedback": "Please enter your concerns or feedback",
+    "sending": "Sending...",
+    "send": "Send",
+    "close": "Close Chat",
+    "open": "Open Chat",
+    "switchToSupport": "Switch to Support if you need a reply",
+    "openSupportChat": "Open Support Chat",
+    "toggleLabel": "Feedback & Inquiry",
+    "ariaLabel": "Inquiry content",
+    "ariaLabelPanel": "Support Chat",
+    "errorNotAvailable": "Chat support is not available. Please check environment variables.",
+    "errorOpenFailed": "Failed to open chat support.",
+    "errorSendFailed": "Failed to send",
+    "subject": "Support Chat",
+    "ticketId": "Ticket ID: {{id}}",
+    "clearHistory": "Clear History and Start New Chat",
+    "clearHistoryConfirm": "Clear History",
+    "clearHistoryConfirmMessage": "Are you sure you want to clear the chat history?",
+    "clearHistoryYes": "Yes",
+    "clearHistoryCancel": "Cancel"
+  },
+  "term": {
+    "title": "Email Formatter Terms of Service",
+    "intro": "These Terms of Service (hereinafter referred to as \"these Terms\") set forth the conditions for the use of the service \"Email Formatter\" (hereinafter referred to as \"the Service\") provided by Tsukuba Bus Development (Provisional) (hereinafter referred to as \"the Organization\"). Please read these Terms carefully before using the Service.",
+    "article1": {
+      "title": "Article 1: Overview of the Service",
+      "content": "The Service is a tool that formats text entered by users into a specific format. The Service is provided solely for the purpose of assisting with text formatting, and does not guarantee the accuracy, completeness, or usefulness of its content."
+    },
+    "article2": {
+      "title": "Article 2: User Responsibilities",
+      "intro": "When using the Service, users must comply with the following:",
+      "item1": "Users are fully responsible for the content, expression, and use of any text created through the Service.",
+      "item2": "The Organization shall not be liable for any disputes, damages, or losses arising from sending emails created using the Service.",
+      "item3": "Users shall not use the Service for illegal activities or activities that violate public order and morals."
+    },
+    "article3": {
+      "title": "Article 3: Disclaimer",
+      "content": "The Organization shall not be liable for any damages incurred by users due to the use or inability to use the Service. The Service may be modified, suspended, or terminated without notice."
+    },
+    "article4": {
+      "title": "Article 4: Intellectual Property Rights",
+      "content": "Copyright of text created by users using the Service's features belongs to the respective user. However, all copyrights, trademarks, and other intellectual property rights related to the Service's programs, designs, logos, etc., belong to the Organization or rightful owners. Users may not reproduce, modify, or redistribute these intellectual properties without the Organization's consent."
+    },
+    "article5": {
+      "title": "Article 5: Changes to Terms",
+      "content": "The Organization may change these Terms at any time without prior notice to users. If a user uses the Service after the Terms are changed, they are deemed to have agreed to the changed Terms."
+    },
+    "article6": {
+      "title": "Article 6: Governing Law and Jurisdiction",
+      "content": "These Terms shall be governed by Japanese law. Any disputes between users and the Organization related to the Service shall be subject to the exclusive jurisdiction of the Tokyo District Court as the court of first instance."
+    }
+  },
+  "policy": {
+    "title": "Privacy Policy",
+    "intro1": "Tsukuba Bus Development (Provisional) (hereinafter referred to as \"the Organization\") may collect, retain, and use information from users. This policy explains how your personal information will be handled in such cases.",
+    "intro2": "This policy (hereinafter referred to as \"this Policy\" or \"the Policy\") applies to all services (hereinafter collectively referred to as \"the Service\") and their content provided by the Organization on all platforms. If there is any conflict or inconsistency between the provisions of this Policy and individual policies, terms, or agreements, the provisions of individual policies, terms, or agreements shall take precedence.",
+    "definitions": {
+      "title": "Definitions",
+      "intro": "Terms used in this Policy have the meanings set forth below.",
+      "term": "Term",
+      "definition": "Definition",
+      "personalInfo": "Personal Information",
+      "personalInfoDef": "Information about a living individual that can identify a specific individual, either by itself or in combination with other information.",
+      "user": "User",
+      "userDef": "A person who uses the Service",
+      "content": "Content",
+      "contentDef": "All information displayed or provided by the Service, including text, photos, audio, video, and other works",
+      "account": "Account",
+      "accountDef": "Permissions and authentication information required to use some features of the Service",
+      "terms": "Terms, etc.",
+      "termsDef": "Terms of Service, policies, etc. applicable to the Service"
+    },
+    "collection": {
+      "title": "Information Collection",
+      "intro": "The Service collects the following information:",
+      "purpose": "Purpose of Use of Personal Information",
+      "purposeContent": "The Service uses collected personal information within the scope of the following purposes and related activities.",
+      "consent": "If personal information is collected or used for purposes or content not described in this Policy, we will obtain the user's consent in advance.",
+      "disclosure": "Disclosure, Correction, and Deletion of Personal Information: When the Organization is requested to correct, disclose, or delete personal information in accordance with the Personal Information Protection Act, it will confirm that the request is from the user themselves and disclose the information within a reasonable period after receiving the request. If the personal information does not exist, the Organization will notify the user accordingly. However, this does not apply if the Organization is not obligated to disclose the information under the Personal Information Protection Act or other laws.",
+      "sharing": "Information Sharing with Third Parties: In principle, the Organization does not share personal information with third parties. However, this does not apply if any of the following exceptions apply. Third parties with whom information is shared may include those located outside Japan."
+    },
+    "contact": {
+      "title": "Contact",
+      "content": "For complaints or inquiries regarding the handling of user information, please contact us at:",
+      "web": "[Web] https://tsukuba.f5.si/",
+      "email": "[Email] tsukubus+privacy@u.tsukuba.ac.jp"
+    },
+    "law": {
+      "title": "Governing Law",
+      "content": "This Policy is governed by and interpreted in accordance with Japanese law.",
+      "severability": "Severability",
+      "severabilityContent": "If any provision of this Policy is determined to be invalid, illegal, or unenforceable, the other provisions shall not be affected."
+    },
+    "changes": {
+      "title": "Policy Changes",
+      "content": "The Organization may change this Policy. When changing this Policy, the Organization will notify users at least 7 days before the effective date through posting on the website or email notification. Users are deemed to have agreed to the changed Policy by continuing to access or use the Service after the new Policy takes effect.",
+      "effectiveDate": "Effective Date: This Policy is effective from September 19, 2025."
+    }
+  }
+}

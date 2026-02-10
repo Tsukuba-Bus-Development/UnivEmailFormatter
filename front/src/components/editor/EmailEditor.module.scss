@@ -1,0 +1,379 @@
+.email-editor {
+  width: 100%;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow:
+    0 4px 6px -1px rgba(0, 0, 0, 0.1),
+    0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  border: 1px solid #e2e8f0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ヘッダー/アクションボタンエリア */
+.editor-header {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid #f1f5f9;
+  gap: 1rem;
+}
+
+.header-button {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  background: transparent;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  color: #64748b;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &:hover:not(:disabled) {
+    background: #f8fafc;
+    border-color: #cbd5e1;
+    color: #475569;
+  }
+
+  &:active:not(:disabled) {
+    background: #f1f5f9;
+  }
+
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  svg {
+    flex-shrink: 0;
+  }
+}
+
+.selected-email-button {
+  position: relative;
+  background: #f0f9ff;
+  border-color: #3b82f6;
+  color: #1e40af;
+  padding-right: 2.5rem;
+
+  &:hover {
+    background: #e0f2fe;
+    border-color: #2563eb;
+  }
+}
+
+.selected-email-subject {
+  max-width: 300px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 500;
+}
+
+.remove-email-button {
+  position: absolute;
+  right: 0.5rem;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  background: transparent;
+  border: none;
+  border-radius: 4px;
+  color: #64748b;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &:hover {
+    background: #fecaca;
+    color: #dc2626;
+  }
+
+  svg {
+    flex-shrink: 0;
+  }
+}
+
+.selected-recipient-button {
+  position: relative;
+  background: #f0f9ff;
+  border-color: #3b82f6;
+  color: #1e40af;
+  padding-right: 2.5rem;
+
+  &:hover {
+    background: #e0f2fe;
+    border-color: #2563eb;
+  }
+}
+
+.selected-recipient-email {
+  max-width: 300px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 500;
+}
+
+.remove-recipient-button {
+  position: absolute;
+  right: 0.5rem;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  background: transparent;
+  border: none;
+  border-radius: 4px;
+  color: #64748b;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &:hover {
+    background: #fecaca;
+    color: #dc2626;
+  }
+
+  svg {
+    flex-shrink: 0;
+  }
+}
+
+/* メール入力エリア（LPと同じ実装を使用） */
+/* スタイルは demo-card.module.scss の .demo-input-wrapper を使用 */
+.editor-input-wrapper {
+  padding: 1.5rem;
+  border-bottom: 1px solid #f1f5f9;
+  min-height: 200px;
+}
+
+/* サジェスト/テンプレート選択エリア */
+.editor-suggestions {
+  padding: 1.5rem;
+  border-bottom: 1px solid #f1f5f9;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  transition: all 0.3s ease;
+  overflow: hidden;
+
+  &.collapsed {
+    padding: 0.75rem 1rem;
+    flex-direction: row;
+    gap: 0.375rem;
+    align-items: center;
+
+    .prompt-button,
+    .template-button {
+      padding: 0.5rem 0.75rem;
+      font-size: 0.85rem;
+
+      svg {
+        width: 16px;
+        height: 16px;
+      }
+
+      span {
+        white-space: nowrap;
+      }
+    }
+  }
+}
+
+.prompt-button,
+.template-button {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  background: transparent;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  color: #64748b;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+  flex-shrink: 0;
+
+  &:hover {
+    background: #f8fafc;
+    border-color: #cbd5e1;
+    color: #475569;
+  }
+
+  &:active {
+    background: #f1f5f9;
+  }
+
+  svg {
+    flex-shrink: 0;
+  }
+}
+
+.prompt-button {
+  svg {
+    color: #3b82f6;
+  }
+}
+
+.template-button {
+  svg {
+    color: #64748b;
+  }
+}
+
+.template-card {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 1rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &:hover {
+    background: #f1f5f9;
+    border-color: #cbd5e1;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  }
+}
+
+.template-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+  color: #475569;
+  font-size: 0.85rem;
+  font-weight: 600;
+
+  svg {
+    flex-shrink: 0;
+    color: #64748b;
+  }
+}
+
+.template-content {
+  color: #334155;
+  font-size: 0.9rem;
+  line-height: 1.6;
+
+  p {
+    margin: 0;
+  }
+}
+
+/* アクションボタンエリア */
+.editor-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 1.5rem;
+  gap: 1rem;
+}
+
+.copy-button {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1.2rem;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 30px;
+  color: #64748b;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+
+  &:hover {
+    background: #f8fafc;
+    border-color: #cbd5e1;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+  }
+
+  &:active {
+    background: #f1f5f9;
+  }
+
+  svg {
+    flex-shrink: 0;
+  }
+}
+
+.correct-button {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1.2rem;
+  background: #3b82f6;
+  border: none;
+  border-radius: 30px;
+  color: #ffffff;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+
+  &:hover:not(:disabled) {
+    background: #2563eb;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(59, 130, 246, 0.4);
+  }
+
+  &:active:not(:disabled) {
+    transform: translateY(0);
+  }
+
+  &:disabled {
+    background: #e2e8f0;
+    color: #94a3b8;
+    cursor: not-allowed;
+    box-shadow: none;
+  }
+
+  svg {
+    flex-shrink: 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .editor-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .header-button {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .editor-footer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .copy-button,
+  .correct-button {
+    width: 100%;
+    justify-content: center;
+  }
+}

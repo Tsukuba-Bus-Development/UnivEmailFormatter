@@ -1,11 +1,13 @@
 import { createFileRoute, useNavigate } from '@tanstack/react-router';
 import { useState, useEffect } from 'react';
+import { useTranslation } from 'react-i18next';
 import { supabase } from '../lib/supabase';
 
 import VisiterLayout from '../layouts/visiter.tsx';
 import TopPage from '../pages/top/index.tsx';
 
 const HomePage = () => {
+  const { t } = useTranslation();
   const [isLoading, setIsLoading] = useState(true);
   const navigate = useNavigate();
 
@@ -55,7 +57,7 @@ const HomePage = () => {
             color: '#7f8c8d',
           }}
         >
-          読み込み中...
+          {t('common.loading')}
         </div>
       </VisiterLayout>
     );

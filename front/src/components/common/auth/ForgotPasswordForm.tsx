@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useNavigate } from '@tanstack/react-router';
+import { useTranslation } from 'react-i18next';
 import Button from '../Button/Button';
 import { supabase } from '../../../lib/supabase';
 import './ForgotPasswordForm.css';
@@ -10,6 +11,7 @@ interface ForgotPasswordFormProps {
 }
 
 const ForgotPasswordForm = ({ onSuccess }: ForgotPasswordFormProps) => {
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const [email, setEmail] = useState('');
   const [isLoading, setIsLoading] = useState(false);
@@ -35,7 +37,7 @@ const ForgotPasswordForm = ({ onSuccess }: ForgotPasswordFormProps) => {
       const message =
         error instanceof Error
           ? error.message
-          : 'パスワードリセット中にエラーが発生しました。';
+          : t('auth.passwordResetError');
       setError(message);
     } finally {
       setIsLoading(false);
@@ -60,21 +62,21 @@ const ForgotPasswordForm = ({ onSuccess }: ForgotPasswordFormProps) => {
             onClick={handleBackToHome}
             disabled={isLoading}
           >
-            ← トップページに戻る
+            ← {t('auth.backToHome')}
           </Button>
         </div>
         <div className="forgot-password-success">
           <div className="success-icon">✓</div>
-          <h3>メールを送信しました</h3>
+          <h3>{t('auth.emailSent')}</h3>
           <p className="success-message">
-            パスワードリセット用のメールを送信しました。
+            {t('auth.passwordResetEmailSent')}
             <br />
-            メールボックスをご確認いただき、
+            {t('auth.checkMailbox')}
             <br />
-            メール内のリンクをクリックしてパスワードをリセットしてください。
+            {t('auth.clickLinkToResetPassword')}
           </p>
           <Button variant="primary" size="md" onClick={handleBackToLogin}>
-            ログイン画面に戻る
+            {t('auth.backToLogin')}
           </Button>
         </div>
       </div>
@@ -90,26 +92,26 @@ const ForgotPasswordForm = ({ onSuccess }: ForgotPasswordFormProps) => {
           onClick={handleBackToHome}
           disabled={isLoading}
         >
-          ← トップページに戻る
+          ← {t('auth.backToHome')}
         </Button>
       </div>
       <div className="forgot-password-form">
-        <h2>パスワードリセット</h2>
+        <h2>{t('auth.resetPassword')}</h2>
         <p className="form-subtitle">
-          登録済みのメールアドレスを入力してください。
+          {t('auth.enterRegisteredEmail')}
           <br />
-          パスワードリセット用のリンクを送信します。
+          {t('auth.passwordResetLinkWillBeSent')}
         </p>
 
         <form onSubmit={handleSubmit}>
           <div className="input-group">
-            <label htmlFor="email">メールアドレス</label>
+            <label htmlFor="email">{t('auth.email')}</label>
             <input
               type="email"
               id="email"
               value={email}
               onChange={e => setEmail(e.target.value)}
-              placeholder="example@example.com"
+              placeholder={t('auth.emailPlaceholder')}
               required
               disabled={isLoading}
             />
@@ -127,22 +129,22 @@ const ForgotPasswordForm = ({ onSuccess }: ForgotPasswordFormProps) => {
             {isLoading ? (
               <>
                 <span className="loading-spinner"></span>
-                送信中...
+                {t('auth.sending')}
               </>
             ) : (
-              'リセット用メールを送信'
+              t('auth.sendResetEmail')
             )}
           </Button>
 
           <div className="auth-switch">
-            <p className="switch-text">パスワードを思い出した方</p>
+            <p className="switch-text">{t('auth.rememberPassword')}</p>
             <Button
               variant="outline"
               size="md"
               onClick={handleBackToLogin}
               disabled={isLoading}
             >
-              ログイン
+              {t('auth.login')}
             </Button>
           </div>
         </form>

@@ -2,6 +2,50 @@
 
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
+## 多言語対応 (i18n)
+
+このプロジェクトは `react-i18next` を使用して多言語対応を実装しています。
+
+### セットアップ
+
+まず、必要なパッケージをインストールしてください：
+
+```bash
+npm ci
+```
+
+### 対応言語
+
+- 日本語 (ja) - デフォルト
+- 英語 (en)
+
+### 言語切り替え
+
+ヘッダーの言語切り替えボタンから、日本語と英語を切り替えることができます。選択した言語はローカルストレージに保存され、次回アクセス時にも維持されます。
+
+### 翻訳ファイル
+
+翻訳ファイルは `src/locales/` ディレクトリにあります：
+
+- `ja.json` - 日本語の翻訳
+- `en.json` - 英語の翻訳
+
+新しい翻訳キーを追加する場合は、両方のファイルに追加してください。
+
+### 使用方法
+
+コンポーネント内で `useTranslation` フックを使用して翻訳を取得します：
+
+```tsx
+import { useTranslation } from 'react-i18next';
+
+const MyComponent = () => {
+  const { t } = useTranslation();
+
+  return <h1>{t('common.loading')}</h1>;
+};
+```
+
 Currently, two official plugins are available:
 
 - [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh

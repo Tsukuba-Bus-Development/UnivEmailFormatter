@@ -24,9 +24,11 @@ app.use(
 // Supabaseクライアントは各ルートハンドラー内で作成
 
 // 環境に応じてフロントエンドURLを動的に設定
-const getFrontendUrl = (c: any) => {
-  return c.env.FRONTEND_URL || 'http://localhost:5173';
-};
+const getFrontendUrl = (c: Context<{ Bindings: Env }>) =>
+  c.env.FRONTEND_URL || 'http://localhost:5173';
+
+const getErrorMessage = (error: unknown, fallback: string) =>
+  error instanceof Error ? error.message : fallback;
 // 新規登録
 app.post('/signup', async c => {
   try {
@@ -91,11 +93,11 @@ app.post('/signup', async c => {
       message: '確認メールを送信しました。メールボックスをご確認ください。',
       user: data.user,
     });
-  } catch (error: any) {
+  } catch (error: unknown) {
     return c.json(
       {
         success: false,
-        error: error.message || 'サーバーエラーが発生しました',
+        error: getErrorMessage(error, 'サーバーエラーが発生しました'),
       },
       500
     );
@@ -153,11 +155,11 @@ app.post('/login', async c => {
       message: 'ログインしました',
       session: data.session,
     });
-  } catch (error: any) {
+  } catch (error: unknown) {
     return c.json(
       {
         success: false,
-        error: error.message || 'サーバーエラーが発生しました',
+        error: getErrorMessage(error, 'サーバーエラーが発生しました'),
       },
       500
     );
@@ -214,11 +216,11 @@ app.post('/forgot-password', async c => {
       message:
         'パスワードリセット用のメールを送信しました。メールボックスをご確認ください。',
     });
-  } catch (error: any) {
+  } catch (error: unknown) {
     return c.json(
       {
         success: false,
-        error: error.message || 'サーバーエラーが発生しました',
+        error: getErrorMessage(error, 'サーバーエラーが発生しました'),
       },
       500
     );
@@ -323,11 +325,11 @@ app.post('/reset-password', async c => {
       success: true,
       message: 'パスワードが正常に更新されました',
     });
-  } catch (error: any) {
+  } catch (error: unknown) {
     return c.json(
       {
         success: false,
-        error: error.message || 'サーバーエラーが発生しました',
+        error: getErrorMessage(error, 'サーバーエラーが発生しました'),
       },
       500
     );
@@ -385,11 +387,11 @@ app.get('/session', async c => {
       success: true,
       user,
     });
-  } catch (error: any) {
+  } catch (error: unknown) {
     return c.json(
       {
         success: false,
-        error: error.message || 'サーバーエラーが発生しました',
+        error: getErrorMessage(error, 'サーバーエラーが発生しました'),
       },
       500
     );

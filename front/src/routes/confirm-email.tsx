@@ -1,5 +1,6 @@
 import { createFileRoute, useNavigate } from '@tanstack/react-router';
 import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { createClient } from '@supabase/supabase-js';
 import VisiterLayout from '../layouts/visiter.tsx';
 import Button from '../components/common/Button/Button';
@@ -11,11 +12,13 @@ const supabase = createClient(
 );
 
 const ConfirmEmail = () => {
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const [status, setStatus] = useState<'loading' | 'success' | 'error'>(
     'loading'
   );
   const [message, setMessage] = useState('');
+  const [isLogin, setIsLogin] = useState(false);
 
   useEffect(() => {
     const handleEmailConfirmation = async () => {
@@ -34,8 +37,12 @@ const ConfirmEmail = () => {
           type,
         });
 
-        // メール確認の場合
-        if (type === 'signup' && accessToken && refreshToken) {
+        // メール確認またはマジックリンクログインの場合
+        if (
+          (type === 'signup' || type === 'magiclink' || type === 'email') &&
+          accessToken &&
+          refreshToken
+        ) {
           // セッションを設定
           const { data, error } = await supabase.auth.setSession({
             access_token: accessToken,
@@ -49,10 +56,15 @@ const ConfirmEmail = () => {
 
           if (data.session?.user) {
             console.log('User confirmed:', data.session.user);
+            setIsLogin(type === 'magiclink' || type === 'email');
             setStatus('success');
-            setMessage('メールアドレスが正常に確認されました。');
+            setMessage(
+              type === 'magiclink' || type === 'email'
+                ? t('auth.loginComplete')
+                : t('auth.emailConfirmed')
+            );
           } else {
-            throw new Error('ユーザー情報が取得できませんでした。');
+            throw new Error(t('auth.userInfoError'));
           }
         } else if (type === 'recovery' && accessToken && refreshToken) {
           // パスワードリセット用の確認の場合
@@ -75,13 +87,17 @@ const ConfirmEmail = () => {
           if (error) throw error;
 
           if (data.session?.user?.email_confirmed_at) {
+            const isMagicLink = type === 'magiclink' || type === 'email';
+            setIsLogin(isMagicLink);
             setStatus('success');
-            setMessage('メールアドレスが正常に確認されました。');
+            setMessage(
+              isMagicLink
+                ? t('auth.loginComplete')
+                : t('auth.emailConfirmed')
+            );
           } else {
             setStatus('error');
-            setMessage(
-              'メール確認リンクが無効または期限切れです。もう一度お試しください。'
-            );
+            setMessage(t('auth.invalidConfirmationLink'));
           }
         }
       } catch (error: unknown) {
@@ -90,7 +106,7 @@ const ConfirmEmail = () => {
         const message =
           error instanceof Error
             ? error.message
-            : 'メール確認中にエラーが発生しました。';
+            : t('auth.confirmationError');
         setMessage(message);
       }
     };
@@ -106,13 +122,17 @@ const ConfirmEmail = () => {
     navigate({ to: '/login' });
   };
 
+  const handleGoToDashboard = () => {
+    navigate({ to: '/dashboard' });
+  };
+
   if (status === 'loading') {
     return (
       <div className="confirm-email-container">
         <div className="loading-state">
           <div className="loading-spinner"></div>
-          <h2>メール確認中...</h2>
-          <p>しばらくお待ちください。</p>
+          <h2>{t('auth.confirmingEmail')}</h2>
+          <p>{t('auth.pleaseWait')}</p>
         </div>
       </div>
     );
@@ -122,7 +142,7 @@ const ConfirmEmail = () => {
     <div className="confirm-email-container">
       <div className="back-button-container">
         <Button variant="secondary" size="sm" onClick={handleBackToHome}>
-          ← トップページに戻る
+          ← {t('auth.backToHome')}
         </Button>
       </div>
 
@@ -131,18 +151,29 @@ const ConfirmEmail = () => {
           {status === 'success' ? '✓' : '✗'}
         </div>
 
-        <h2>{status === 'success' ? 'メール確認完了' : 'メール確認エラー'}</h2>
+        <h2>
+          {status === 'success'
+            ? isLogin
+              ? t('auth.loginCompleteTitle')
+              : t('auth.emailConfirmationComplete')
+            : t('auth.emailConfirmationError')}
+        </h2>
 
         <p className="status-message">{message}</p>
 
         <div className="action-buttons">
           {status === 'success' ? (
-            <Button variant="primary" size="lg" onClick={handleGoToLogin}>
-              ログインする
-            </Button>
+            <>
+              <Button variant="primary" size="lg" onClick={handleGoToDashboard}>
+                {t('auth.goToDashboard')}
+              </Button>
+              <Button variant="outline" size="lg" onClick={handleGoToLogin}>
+                {t('auth.backToLogin')}
+              </Button>
+            </>
           ) : (
             <Button variant="primary" size="lg" onClick={handleGoToLogin}>
-              ログイン画面に戻る
+              {t('auth.backToLogin')}
             </Button>
           )}
         </div>

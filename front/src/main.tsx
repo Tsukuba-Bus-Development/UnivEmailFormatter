@@ -5,6 +5,7 @@ import ReactDOM from 'react-dom/client';
 import { RouterProvider, createRouter } from '@tanstack/react-router';
 
 import { routeTree } from './routeTree.gen';
+import './lib/i18n'; // i18nを初期化
 
 const router = createRouter({ routeTree });
 

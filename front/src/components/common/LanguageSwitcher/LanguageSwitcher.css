@@ -1,0 +1,123 @@
+.language-switcher {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding-bottom: 20px;
+  margin-bottom: -20px;
+}
+
+.lang-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0.75rem;
+  border: 1px solid rgba(15, 63, 126, 0.18);
+  border-radius: 999px;
+  background: #fff;
+  color: #0f3f7e;
+  font-weight: 600;
+  cursor: pointer;
+  transition: none;
+}
+
+.lang-toggle:active {
+  transform: translateY(1px);
+}
+
+.lang-label {
+  font-size: 0.95rem;
+  white-space: nowrap;
+  line-height: 1.2;
+}
+
+.lang-globe-icon {
+  color: #0f3f7e;
+  flex-shrink: 0;
+}
+
+.lang-caret-icon {
+  color: #335a95;
+}
+
+.language-menu {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  min-width: 170px;
+  border: 1px solid rgba(15, 63, 126, 0.12);
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 16px 36px rgba(15, 63, 126, 0.15);
+  padding: 0.65rem 0.4rem 0.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  opacity: 0;
+  transform: translateY(-2px);
+  pointer-events: none;
+  transition:
+    opacity 0.18s ease,
+    transform 0.18s ease;
+  z-index: 10;
+}
+
+.language-menu::before {
+  content: '';
+  position: absolute;
+  top: -7px;
+  right: 20px;
+  width: 12px;
+  height: 12px;
+  background: #fff;
+  border-left: 1px solid rgba(15, 63, 126, 0.12);
+  border-top: 1px solid rgba(15, 63, 126, 0.12);
+  transform: rotate(45deg);
+  box-shadow: -4px -4px 10px rgba(15, 63, 126, 0.05);
+}
+
+.language-switcher.is-open .language-menu,
+.language-switcher:hover .language-menu,
+.language-switcher:focus-within .language-menu {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.lang-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.6rem;
+  border: none;
+  background: transparent;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.15s ease;
+  color: #1f2d3d;
+  text-align: left;
+}
+
+.lang-menu-item:hover {
+  background: #f3f6fb;
+}
+
+.lang-menu-item.is-active {
+  background: rgba(31, 126, 252, 0.12);
+  color: #0f3f7e;
+  font-weight: 700;
+}
+
+.lang-menu-label {
+  font-size: 0.95rem;
+}
+
+.lang-emoji {
+  font-size: 18px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}

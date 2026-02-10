@@ -18,25 +18,37 @@ class AuthService {
     }
   }
 
-  // 新規登録（Supabaseクライアントサイドのみ）
+  // 新規登録（バックエンドAPI経由）
   async signUp(email: string, password: string): Promise<AuthResponse> {
     try {
-      const { data, error } = await supabase.auth.signUp({
-        email,
-        password,
+      const apiBaseUrl =
+        import.meta.env.VITE_API_BASE_URL || '/api';
+      const response = await fetch(`${apiBaseUrl}/api/v1/auth/signup`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ email, password }),
       });
 
-      if (error) {
+      const data = (await response.json()) as {
+        success: boolean;
+        message?: string;
+        error?: string;
+        user?: User | null;
+      };
+
+      if (!response.ok || !data.success) {
         return {
           success: false,
-          error: error.message,
+          error: data.error || '新規登録処理でエラーが発生しました',
         };
       }
 
       return {
         success: true,
-        message: 'アカウントを作成しました。確認メールを送信しました。',
-        user: data.user,
+        message: data.message || 'アカウントを作成しました。確認メールを送信しました。',
+        user: data.user || null,
       };
     } catch (error) {
       return {

@@ -1,11 +1,13 @@
 import { createFileRoute, useNavigate } from '@tanstack/react-router';
-import VisiterLayout from '../../layouts/visiter.tsx';
+import { useTranslation } from 'react-i18next';
+import DashboardLayout from '../../layouts/dashboard.tsx';
 import { useState, useEffect } from 'react';
 import { supabase } from '../../lib/supabase';
 import GoogleCallbackPage from '../../pages/google/callback/index.tsx';
 import type { Session } from '@supabase/supabase-js';
 
 const GoogleCallback = () => {
+  const { t } = useTranslation();
   const [session, setSession] = useState<Session | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const navigate = useNavigate();
@@ -55,7 +57,7 @@ const GoogleCallback = () => {
           color: '#7f8c8d',
         }}
       >
-        読み込み中...
+        {t('common.loading')}
       </div>
     );
   }
@@ -69,8 +71,8 @@ const GoogleCallback = () => {
 
 export const Route = createFileRoute('/google/callback')({
   component: () => (
-    <VisiterLayout>
+    <DashboardLayout>
       <GoogleCallback />
-    </VisiterLayout>
+    </DashboardLayout>
   ),
 });

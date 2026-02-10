@@ -11,7 +11,7 @@ interface Env {
 
 type Variables = {
   user: User;
-  supabase: SupabaseClient<any, 'public', 'public', any, any>;
+  supabase: SupabaseClient;
 };
 
 /**
@@ -85,11 +85,15 @@ export async function authMiddleware(
 
     // 次のミドルウェア/ハンドラーに進む
     await next();
-  } catch (error: any) {
+  } catch (error: unknown) {
+    const message =
+      error instanceof Error
+        ? error.message
+        : '認証処理中にエラーが発生しました';
     return c.json(
       {
         success: false,
-        error: error.message || '認証処理中にエラーが発生しました',
+        error: message,
       },
       500
     );

@@ -15,6 +15,8 @@ export interface SidebarRecipientConfig {
   helperText?: string;
   options: SidebarRecipientOption[];
   onChange: (value: string) => void;
+  onReload?: () => void;
+  isReloading?: boolean;
 }
 
 export interface DashboardSidebarRecipientContextValue {
